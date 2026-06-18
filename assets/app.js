@@ -100,7 +100,7 @@
     ["all", "All sources"], ["central", "Central Government"], ["state", "State Governments"],
     ["public", "Public institutions"], ["private", "Private organizations"], ["funding", "Funding agencies"],
   ];
-  const NO_DATA_SOURCES = { public: 1, private: 1, funding: 1 };
+  const NO_DATA_SOURCES = {}; // Phase 3 live: public / private / funding now populated
 
   const state = {
     q: "", source: "all", region: "all", caste: "any", level: "all", includeOpenToAll: false,
@@ -178,11 +178,13 @@
     const A = DATA;
     const central = A.filter((s) => s.govLevel === "central").length;
     const stateN = A.filter((s) => s.govLevel === "state").length;
+    const priv = A.filter((s) => ["private", "public", "funding"].includes(s.govLevel)).length;
     const states = new Set(A.flatMap((s) => s.states).filter((s) => s && s !== "All India")).size;
     [
       `🎓 ${A.length} scholarships`,
       `🇮🇳 ${central} central`,
       `📍 ${stateN} state · ${states} states/UTs`,
+      `🏢 ${priv} private & other`,
       `✓ ${A.filter((s) => s.openToAll).length} open to all`,
     ].forEach((t) => {
       const p = el("span", "stat");
@@ -392,11 +394,7 @@
 
   // ---------- filtering ----------
   function matches(s) {
-    if (state.source !== "all") {
-      if (state.source === "central") { if (s.govLevel !== "central") return false; }
-      else if (state.source === "state") { if (s.govLevel !== "state") return false; }
-      else return false; // public institutions / private orgs / funding agencies — data coming soon
-    }
+    if (state.source !== "all" && s.govLevel !== state.source) return false;
     if (state.region === "allindia") { if (!s.states.includes("All India")) return false; }
     // a specific state shows ONLY that state's own scholarships (central/All-India ones are excluded)
     else if (state.region !== "all" && !s.states.includes(state.region)) return false;
@@ -589,7 +587,7 @@
       `<h2>${escapeHtml(s.name)}</h2>` +
       `<div class="modal-badges badges"></div>` +
       `<ul class="detail-list">${bullets}</ul>` +
-      (srcs ? `<div class="sources"><strong>✔ Official sources (verified):</strong><br>${srcs}</div>` : "") +
+      (srcs ? `<div class="sources"><strong>${s.verified ? "✔ Official sources (verified):" : "⚠ Listed via secondary source — please confirm details on the official portal:"}</strong><br>${srcs}</div>` : "") +
       `<div class="modal-actions">` +
       (s.applicationLink ? `<a class="apply" href="${s.applicationLink}" target="_blank" rel="noopener">Go to official application portal ↗</a>` : `<span class="apply" aria-disabled="true">Applications closed</span>`) +
       `<button class="details" id="m-close">Close</button></div>`;
