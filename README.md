@@ -4,7 +4,7 @@ A searchable directory of **government scholarships** for students of **Central 
 (students come from all over India, so coverage is central + every state).
 
 ## Open it
-
+ 
 Just **double-click `index.html`** — it works offline with no build step or server
 (data is embedded via `data/scholarships.js`). Or serve the folder:
 
