@@ -92,14 +92,30 @@
       (data.items || []).map((r, i) => `<tr><td>${i + 1}</td><td>${esc(r.enrollment)}</td><td>${dash(r.name)}</td><td>${dash(r.scheme)}</td><td>${dash(r.provider)}</td><td>${dash(r.reference)}</td><td>${dash(r.submission_date)}</td><td>${dash(r.last_date)}</td><td>${dash(r.status)}</td><td>${r.amount != null ? "₹" + esc(Number(r.amount).toLocaleString("en-IN")) : "—"}</td></tr>`).join("");
   }
 
+  // Write an array-of-arrays (first row = headers) to a real .xlsx via SheetJS.
+  // Falls back to CSV download if the SheetJS CDN didn't load (e.g. offline).
+  function downloadSheet(aoa, sheetName, baseName) {
+    if (window.XLSX) {
+      const ws = XLSX.utils.aoa_to_sheet(aoa);
+      ws["!cols"] = aoa[0].map((_, c) => ({ wch: Math.min(40, Math.max(10, ...aoa.map((row) => String(row[c] == null ? "" : row[c]).length + 2))) }));
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, sheetName);
+      XLSX.writeFile(wb, baseName + ".xlsx");
+      return;
+    }
+    const q = (v) => `"${String(v == null ? "" : v).replace(/"/g, '""')}"`;
+    const csv = aoa.map((row) => row.map(q).join(",")).join("\n");
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" })); a.download = baseName + ".csv"; a.click();
+  }
+
   function exportAppsCSV() {
     if (!lastApps || !lastApps.items) return;
-    const q = (v) => `"${String(v == null ? "" : v).replace(/"/g, '""')}"`;
-    const cols = ["enrollment", "name", "scheme", "provider", "reference", "submission_date", "last_date", "status", "amount"];
-    const head = "enrolment,name,scheme,provider,reference,submission_date,last_date,status,amount\n";
-    const body = lastApps.items.map((r) => cols.map((c) => q(r[c])).join(",")).join("\n");
-    const blob = new Blob([head + body], { type: "text/csv" });
-    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "curaj-applications.csv"; a.click();
+    const head = ["Enrolment", "Student name", "Scheme", "Provider", "Reference no.", "Submission date", "Last date", "Status", "Amount (₹)"];
+    const rows = lastApps.items.map((r) => [
+      String(r.enrollment || "").toUpperCase(), r.name, r.scheme, r.provider, r.reference,
+      r.submission_date, r.last_date, r.status, r.amount != null ? Number(r.amount) : "",
+    ]);
+    downloadSheet([head, ...rows], "Applications", "curaj-applications");
   }
 
   const fmt = (t) => t ? String(t).slice(0, 16).replace("T", " ") : "";
@@ -128,12 +144,13 @@
 
   function exportCSV() {
     if (!lastData || !lastData.students) return;
-    const q = (v) => `"${String(v == null ? "" : v).replace(/"/g, '""')}"`;
-    const cols = ["enrollment", "name", "father", "father_occupation", "mother", "income", "department", "program", "semester", "category", "pwd", "gender", "dob", "state", "address", "contact", "joined", "logins", "last_login"];
-    const head = "enrolment,name,father,father_occupation,mother,yearly_income,department,program,semester,category,pwd,gender,dob,state,address,email,joined,logins,last_login\n";
-    const body = lastData.students.map((r) => cols.map((c) => c === "pwd" ? (r.pwd ? "Yes" : "No") : q(r[c])).join(",")).join("\n");
-    const blob = new Blob([head + body], { type: "text/csv" });
-    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "curaj-students.csv"; a.click();
+    const head = ["Enrolment", "Name", "Father", "Father's occupation", "Mother", "Yearly income (₹)", "Department", "Program", "Semester", "Category", "PwD", "Gender", "DOB", "State", "Address", "Email", "Joined", "Logins", "Last login"];
+    const rows = lastData.students.map((r) => [
+      String(r.enrollment || "").toUpperCase(), r.name, r.father, r.father_occupation, r.mother,
+      r.income != null ? Number(r.income) : "", r.department, r.program, r.semester, r.category,
+      r.pwd ? "Yes" : "No", r.gender, r.dob, r.state, r.address, r.contact, fmt(r.joined), r.logins || 0, fmt(r.last_login),
+    ]);
+    downloadSheet([head, ...rows], "Student logins", "curaj-student-logins");
   }
 
   // auto-login when handed off from the main site's login (admin detected there)

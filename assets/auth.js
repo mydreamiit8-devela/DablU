@@ -55,8 +55,9 @@
     const area = $("auth-area"); if (!area) return;
     const u = Session.current();
     if (u) {
-      area.innerHTML = `<div class="auth-user"><span class="hi">👋 ${esc(u.enrollment || u.contact)}</span><button class="auth-btn ghost" id="apps-btn">My applications</button><button class="auth-btn ghost" id="edit-btn">Edit profile</button><button class="auth-btn ghost" id="logout-btn">Log out</button></div>`;
-      { const nb = $("apps-note-bar"); if (nb) nb.innerHTML = "📝 Please fill scholarship details, if you have submitted earlier"; }
+      const who = u.enrollment ? esc(String(u.enrollment).toUpperCase()) : esc(u.contact);
+      area.innerHTML = `<div class="auth-user"><div class="auth-toprow"><span class="hi">👋 ${who}</span><button class="auth-btn ghost" id="edit-btn">Edit profile</button><button class="auth-btn ghost" id="logout-btn">Log out</button></div><button class="apps-cta" id="apps-btn"><span class="ab-t">📝 My applications</span><span class="ab-s">(Please fill scholarship details, if you have submitted earlier)</span></button></div>`;
+      { const nb = $("apps-note-bar"); if (nb) nb.innerHTML = ""; }
       $("apps-btn").addEventListener("click", showApplications);
       $("edit-btn").addEventListener("click", showEditProfile);
       $("logout-btn").addEventListener("click", () => { Session.clear(); renderAuthArea(); applyGate(); });
