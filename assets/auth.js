@@ -117,7 +117,7 @@
   // ---------------- register (full profile + email OTP) ----------------
   function showRegister() {
     open(shell("Create your account", `
-      <p class="auth-sub">First choose your programme — the form then asks only for the details the university doesn't already hold. The rest are taken from your records.</p>
+      <p class="auth-sub">Your Enrollment Number will be verified. The form will then request only those details that are not already available with the University. All other information will be automatically fetched from your existing records.</p>
       <form id="reg-form" class="auth-form" autocomplete="on">
         <label>Program level<select id="rg-track" required><option value="" disabled selected>Select your programme</option><option value="ug">UG</option><option value="pg">PG</option><option value="phd">PhD</option><option value="other">Other</option></select></label>
         <label>Enrolment number<span class="enr-row"><input id="rg-enr" type="text" required placeholder="Your CURAJ enrolment number" autocomplete="off" /><button type="button" id="rg-verify" class="btn ghost enr-verify">Verify</button></span></label>
