@@ -137,6 +137,7 @@
         <label class="tk-other" style="display:none">Category<select id="rg-cat"><option value="" disabled selected>Select category</option>${optionsHtml(CATEGORIES)}</select></label>
         <label class="tk-pwd" style="display:none">Are you a person with disability (PwD)?<select id="rg-pwd"><option value="" disabled selected>Select an option</option><option value="yes">Yes</option><option value="no">No</option></select></label>
         <label>Email address<input id="rg-email" type="email" required placeholder="you@example.com — for OTP verification" /></label>
+        <label>Mobile number<input id="rg-mobile" type="tel" inputmode="numeric" required placeholder="10-digit mobile number (for our records)" autocomplete="tel" /></label>
         <label>New password<input id="rg-pw" type="password" required placeholder="At least 6 characters" /></label>
         <label>Confirm password<input id="rg-pw2" type="password" required placeholder="Re-enter password" /></label>
         <label class="auth-consent"><input id="rg-consent" type="checkbox" /> <span>I agree to share these details with CURAJ for scholarship-portal access.</span></label>
@@ -176,7 +177,7 @@
       const track = $("rg-track").value, enr = $("rg-enr").value.trim(),
         mother = $("rg-mother").value.trim(), foccu = $("rg-foccu").value.trim(),
         income = $("rg-income").value.trim(), sem = $("rg-sem").value.trim(), addr = $("rg-addr").value.trim(),
-        pwd = $("rg-pwd").value, email = $("rg-email").value.trim(), pw = $("rg-pw").value, pw2 = $("rg-pw2").value,
+        pwd = $("rg-pwd").value, email = $("rg-email").value.trim(), mobile = $("rg-mobile").value.trim(), pw = $("rg-pw").value, pw2 = $("rg-pw2").value,
         name = $("rg-name").value.trim(), father = $("rg-father").value.trim(), dept = $("rg-dept").value,
         prog = $("rg-prog").value.trim(), state = $("rg-state").value, dob = $("rg-dob").value,
         gender = $("rg-gender").value, cat = $("rg-cat").value;
@@ -200,6 +201,7 @@
       if (addr.length < 5) return err("rg-err", "Please enter your home address.");
       if ((track === "ug" || track === "pg" || other) && !pwd) return err("rg-err", "Please answer the disability (PwD) question.");
       if (!isEmail(email)) return err("rg-err", "Enter a valid email address for OTP verification.");
+      { const md = mobile.replace(/\D/g, ""); if (md.length < 10 || md.length > 13) return err("rg-err", "Please enter a valid mobile number."); }
       if (pw.length < 6) return err("rg-err", "Password must be at least 6 characters.");
       if (pw !== pw2) return err("rg-err", "Passwords do not match.");
       if (!$("rg-consent").checked) return err("rg-err", "Please tick the consent box to continue.");
@@ -209,7 +211,7 @@
         p_mother: ((track === "phd" || other) ? mother : ""), p_department: (other ? dept : ""),
         p_program: (other ? prog : ""), p_category: (other ? cat : ""), p_gender: (other ? gender : ""),
         p_dob: (other ? (dob || null) : null), p_state: (other ? state : ""),
-        p_father_occupation: foccu, p_income: Math.round(Number(income)), p_semester: sem, p_address: addr, p_pwd: pwd === "yes" };
+        p_father_occupation: foccu, p_income: Math.round(Number(income)), p_semester: sem, p_address: addr, p_pwd: pwd === "yes", p_mobile: mobile };
       const { data, error } = await sb.rpc("register_request", payload);
       busy(btn, false);
       if (error) return err("rg-err", "Something went wrong. Please try again.");
@@ -413,6 +415,7 @@
     open(shell("Edit profile", `
       <form id="ep-form" class="auth-form">
         <label>Email address (cannot be changed)<input type="email" value="${esc(p.contact || u.contact || "")}" disabled /></label>
+        <label>Mobile number<input id="ep-mobile" type="tel" inputmode="numeric" required value="${esc(p.mobile || "")}" placeholder="10-digit mobile number" autocomplete="tel" /></label>
         <label>Full name<input id="ep-name" type="text" required value="${esc(p.name || "")}" /></label>
         <label>Father's name<input id="ep-father" type="text" required value="${esc(p.father || "")}" /></label>
         <label>Father's occupation<input id="ep-foccu" type="text" required value="${esc(p.father_occupation || "")}" placeholder="e.g. Farmer, Teacher, Business" /></label>
@@ -441,8 +444,10 @@
       const enr = $("ep-enr").value.trim(), name = $("ep-name").value.trim(), father = $("ep-father").value.trim(),
         foccu = $("ep-foccu").value.trim(), mother = $("ep-mother").value.trim(), income = $("ep-income").value.trim(),
         dept = $("ep-dept").value, prog = $("ep-prog").value.trim(), sem = $("ep-sem").value.trim(), addr = $("ep-addr").value.trim(),
-        state = $("ep-state").value, dob = $("ep-dob").value, gender = $("ep-gender").value, cat = $("ep-cat").value, pwd = $("ep-pwd").value;
+        state = $("ep-state").value, dob = $("ep-dob").value, gender = $("ep-gender").value, cat = $("ep-cat").value, pwd = $("ep-pwd").value,
+        mobile = $("ep-mobile").value.trim();
       if (!isEnrollment(enr)) return err("ep2-err", "Please enter a valid CURAJ enrolment number.");
+      { const md = mobile.replace(/\D/g, ""); if (md.length < 10 || md.length > 13) return err("ep2-err", "Please enter a valid mobile number."); }
       if (name.length < 3) return err("ep2-err", "Please enter your full name (at least 3 characters).");
       if (father.length < 3) return err("ep2-err", "Please enter your father's name (at least 3 characters).");
       if (foccu.length < 2) return err("ep2-err", "Please enter your father's occupation.");
@@ -460,7 +465,7 @@
       const { data, error } = await sb.rpc("update_profile", { p_contact: u.contact, p_password: pw,
         p_enrollment: norm(enr), p_name: name, p_father: father, p_mother: mother,
         p_department: dept, p_address: addr, p_dob: dob, p_gender: gender, p_category: cat, p_pwd: pwd === "yes",
-        p_father_occupation: foccu, p_income: Math.round(Number(income)), p_state: state, p_program: prog, p_semester: sem });
+        p_father_occupation: foccu, p_income: Math.round(Number(income)), p_state: state, p_program: prog, p_semester: sem, p_mobile: mobile });
       busy(btn, false);
       if (error) return err("ep2-err", "Something went wrong. Please try again.");
       if (!data.ok) {

@@ -67,10 +67,10 @@
     if (full) {
       const rows = data.students || [];
       const dash = (v) => (v == null || v === "") ? "—" : esc(v);
-      $("roster").innerHTML = "<tr><th>#</th><th>Enrolment</th><th>Name</th><th>Father</th><th>Father's occ.</th><th>Mother</th><th>Yearly income</th><th>Department</th><th>Program</th><th>Sem</th><th>Category</th><th>PwD</th><th>Gender</th><th>DOB</th><th>State</th><th>Address</th><th>Email</th><th>Joined</th><th>Logins</th><th>Last login</th><th></th></tr>" +
+      $("roster").innerHTML = "<tr><th>#</th><th>Enrolment</th><th>Name</th><th>Father</th><th>Father's occ.</th><th>Mother</th><th>Yearly income</th><th>Department</th><th>Program</th><th>Sem</th><th>Category</th><th>PwD</th><th>Gender</th><th>DOB</th><th>State</th><th>Address</th><th>Email</th><th>Mobile</th><th>Joined</th><th>Logins</th><th>Last login</th><th></th></tr>" +
         rows.map((r, i) => `<tr><td>${i + 1}</td><td>${esc(r.enrollment)}</td><td>${dash(r.name)}</td><td>${dash(r.father)}</td><td>${dash(r.father_occupation)}</td><td>${dash(r.mother)}</td>`
           + `<td>${r.income != null ? "₹" + esc(Number(r.income).toLocaleString("en-IN")) : "—"}</td>`
-          + `<td>${dash(r.department)}</td><td>${dash(r.program)}</td><td>${dash(r.semester)}</td><td>${dash(r.category)}</td><td>${r.pwd ? "Yes" : "No"}</td><td>${dash(r.gender)}</td><td>${dash(r.dob)}</td><td>${dash(r.state)}</td><td>${dash(r.address)}</td><td>${esc(r.contact)}</td><td>${esc(fmt(r.joined))}</td>`
+          + `<td>${dash(r.department)}</td><td>${dash(r.program)}</td><td>${dash(r.semester)}</td><td>${dash(r.category)}</td><td>${r.pwd ? "Yes" : "No"}</td><td>${dash(r.gender)}</td><td>${dash(r.dob)}</td><td>${dash(r.state)}</td><td>${dash(r.address)}</td><td>${esc(r.contact)}</td><td>${dash(r.mobile)}</td><td>${esc(fmt(r.joined))}</td>`
           + `<td style="text-align:center;font-weight:700">${r.logins || 0}</td><td>${esc(fmt(r.last_login) || "—")}</td>`
           + `<td>${(r.logins > 0) ? `<button class="btn sm ghost histbtn" data-enr="${esc(r.enrollment)}">View</button>` : ""}</td></tr>`).join("");
       $("roster").querySelectorAll(".histbtn").forEach((b) => b.addEventListener("click", () => showHistory(b.dataset.enr)));
@@ -144,11 +144,11 @@
 
   function exportCSV() {
     if (!lastData || !lastData.students) return;
-    const head = ["Enrolment", "Name", "Father", "Father's occupation", "Mother", "Yearly income (₹)", "Department", "Program", "Semester", "Category", "PwD", "Gender", "DOB", "State", "Address", "Email", "Joined", "Logins", "Last login"];
+    const head = ["Enrolment", "Name", "Father", "Father's occupation", "Mother", "Yearly income (₹)", "Department", "Program", "Semester", "Category", "PwD", "Gender", "DOB", "State", "Address", "Email", "Mobile", "Joined", "Logins", "Last login"];
     const rows = lastData.students.map((r) => [
       String(r.enrollment || "").toUpperCase(), r.name, r.father, r.father_occupation, r.mother,
       r.income != null ? Number(r.income) : "", r.department, r.program, r.semester, r.category,
-      r.pwd ? "Yes" : "No", r.gender, r.dob, r.state, r.address, r.contact, fmt(r.joined), r.logins || 0, fmt(r.last_login),
+      r.pwd ? "Yes" : "No", r.gender, r.dob, r.state, r.address, r.contact, r.mobile, fmt(r.joined), r.logins || 0, fmt(r.last_login),
     ]);
     downloadSheet([head, ...rows], "Student logins", "curaj-student-logins");
   }
