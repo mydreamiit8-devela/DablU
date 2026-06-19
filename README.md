@@ -55,6 +55,6 @@ After editing/adding files in `data/raw/`, regenerate the merged data:
 
 - **Phase 1 (done):** central government scholarships.
 - **Phase 2 (done):** state government scholarships.
-- **Phase 3 (done):** private / corporate / NGO / PSU / funding-agency scholarships — **250 added** across two research waves (Private 174, Public/PSU 26, Funding/endowment/study-abroad 50). Filter chips Private organizations, Public institutions, Funding agencies are live. Total directory ≈ 397 scholarships.
+- **Phase 3 (done):** private / corporate / NGO / PSU / funding-agency scholarships — **250 added** across two research waves (Private 174, Public/PSU 26, Funding/endowment/study-abroad 50). Filter chips Private organizations, Public institutions, Funding agencies are live. Total directory ≈ 422 scholarships.
 - **Automation:** turn the one-time research into a scheduled scraper so the data self-updates (no manual edits).
 - **Branding:** college logo/colours + final site name in the header (placeholder now).

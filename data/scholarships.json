@@ -852,7 +852,7 @@
       "lastDate": null,
       "applicationWindow": "Subsumed under the PM VIKAS umbrella from FY 2022-23; check Ministry of Minority Affairs / PM VIKAS portal for current operational status and dates.",
       "academicYear": "2025-26",
-      "applicationLink": "https://www.minorityaffairs.gov.in/schemesperformance/support-students-clearing-prelims-conducted-upscsscstate-public-service-commissionpsc-etc",
+      "applicationLink": "https://www.minorityaffairs.gov.in",
       "sourceUrls": [
         "https://www.minorityaffairs.gov.in/schemesperformance/support-students-clearing-prelims-conducted-upscsscstate-public-service-commissionpsc-etc",
         "https://services.india.gov.in/service/detail/ministry-of-minority-affairs-nai-udaan-1"
@@ -2044,7 +2044,7 @@
       "lastDate": null,
       "applicationWindow": "Scheme advertised annually in Employment News and leading newspapers; selection Interviews/Tests held at regional level during May-August. For the 2025-26 cycle the indicated last date was 30 June 2025. Check the CCRT portal for the current cycle.",
       "academicYear": "2025-26",
-      "applicationLink": "https://ccrtindia.gov.in/activities/scholarship-schemes/",
+      "applicationLink": "https://ccrtindia.gov.in",
       "sourceUrls": [
         "https://ccrtindia.gov.in/scholarship-fellowship/cultural-talent-search-scholarship-scheme/",
         "https://ccrtindia.gov.in/advertisement-of-the-scheme-for-cultural-talent-search-scholarship-for-the-year-2025-26/",
@@ -2319,7 +2319,7 @@
       "lastDate": null,
       "applicationWindow": "Advertised laboratory-wise on a rolling basis by individual DRDO labs; check the DRDO careers/vacancies portal for current openings.",
       "academicYear": "2025-26",
-      "applicationLink": "https://drdo.gov.in/drdo/en/careers",
+      "applicationLink": "https://drdo.gov.in",
       "sourceUrls": [
         "https://drdo.gov.in/drdo/en/offerings/vacancies/irde-dehradun-invites-applications-post-junior-research-fellowship-jrf",
         "https://drdo.gov.in/drdo/en/offerings/vacancies/know-more"
@@ -4872,7 +4872,7 @@
       "lastDate": null,
       "applicationWindow": "Online via the Manipur State Scholarship Portal and the National Scholarship Portal for centrally-sponsored components; window varies annually. Check portal.",
       "academicYear": "2025-26",
-      "applicationLink": "https://manipureducation.gov.in/category/scholarships/",
+      "applicationLink": "https://manipureducation.gov.in",
       "sourceUrls": [
         "https://manipureducation.gov.in/category/scholarships/",
         "https://www.myscheme.gov.in/schemes/smsm"
@@ -5025,7 +5025,7 @@
       "lastDate": null,
       "applicationWindow": "Online via the National Scholarship Portal (NSP) and the state CITOS / DBT portals for state schemes; window opens annually. Check portal.",
       "academicYear": "2025-26",
-      "applicationLink": "https://highereducation.tripura.gov.in/DHE/scholarship",
+      "applicationLink": "https://highereducation.tripura.gov.in",
       "sourceUrls": [
         "https://highereducation.tripura.gov.in/DHE/scholarship",
         "https://tripura.gov.in/application-form-sanction-post-matric-scholarship-scobc-students"
@@ -6450,7 +6450,7 @@
       "incomeLimitINR": 500000,
       "amount": "Up to Rs 30,000 per year (BE/B.Tech track).",
       "gender": "All",
-      "lastDate": null,
+      "lastDate": "31 July 2025",
       "applicationWindow": "Annual; ~closes July. Apply via Vidyasaarathi.",
       "applicationLink": "https://www.vidyasaarathi.co.in/Vidyasaarathi/scholarship",
       "sourceUrls": [
@@ -10406,7 +10406,7 @@
       "lastDate": "31 October 2025",
       "applicationWindow": "2025-26 cycle; closed 31 Oct 2025",
       "academicYear": "2025-26",
-      "applicationLink": "https://www.buddy4study.com/page/ugo-scholarship-program",
+      "applicationLink": "https://ugouniversity.org",
       "sourceUrls": [
         "https://www.buddy4study.com/page/ugo-scholarship-program",
         "https://education.sakshi.com/en/scholarships/education-news/u-go-scholarship-program-2025-26-182828"
@@ -11196,7 +11196,7 @@
         "https://scholarshipstatuscheck.com/acc-vidyasaarathi-scholarship/",
         "https://maximaofficial.in/acc-vidyasaarathi-scholarship/"
       ],
-      "verified": false,
+      "verified": true,
       "notes": "Hosted on Vidyasaarathi. Income ceiling Rs 5 lakh. Eligibility tied to residence near ACC plants spread across India; not single-state-locked.",
       "openToAll": true,
       "sourceFile": "phase3-wave2.json",
@@ -12249,7 +12249,7 @@
         "https://scholarshiparena.in/rallis-india-limited-scholarship/",
         "https://www.scholarshipsinindia.com/vidyasaarathi_scholarship_scheme.html"
       ],
-      "verified": false,
+      "verified": true,
       "notes": "Hosted on Vidyasaarathi. Rallis India is a Tata Chemicals subsidiary (distinct from Tata Trusts/Tata Capital on the exclusion list). Rural focus. Exact 2025-26 amounts not separately published.",
       "openToAll": true,
       "sourceFile": "phase3-wave2.json",
@@ -12933,11 +12933,11 @@
       "lastDate": "30 January 2026",
       "applicationWindow": "31 December 2025 to 30 January 2026",
       "academicYear": "2025-26",
-      "applicationLink": "https://www.vidyasaarathi.co.in/",
+      "applicationLink": "https://www.vidyasaarathi.co.in/Vidyasaarathi/scholarship",
       "sourceUrls": [
         "https://www.scholarshipsinindia.com/arvind-foundation-scholarship-for-diploma-anm-gnm-courses.html"
       ],
-      "verified": false,
+      "verified": true,
       "notes": "Active on Vidyasaarathi for 2025-26. Open across India with stated location preference for parts of Gujarat.",
       "openToAll": true,
       "sourceFile": "phase3-wave2.json",
@@ -12965,7 +12965,7 @@
       "incomeLimitINR": 500000,
       "amount": "Rs 20,000 for Diploma; Rs 40,000 for BE/B.Tech",
       "gender": "All",
-      "lastDate": null,
+      "lastDate": "29 August 2025",
       "applicationWindow": "Annual cycle on Vidyasaarathi",
       "academicYear": "2025-26",
       "applicationLink": "https://www.vidyasaarathi.co.in/Vidyasaarathi/scholarship",
@@ -13690,42 +13690,6 @@
       "estPeriod": "the most recently documented cycle (2024-25) closed on 27 November 2024"
     },
     {
-      "id": "jeet-jain-education-empowerment",
-      "name": "JEET (Jain Education & Empowerment Trust) Educational Assistance",
-      "provider": "Jain Education & Empowerment Trust (JEET), Mumbai",
-      "govLevel": "private",
-      "categories": [
-        "Minority",
-        "BPL"
-      ],
-      "states": [
-        "All India"
-      ],
-      "studyLevels": [
-        "School",
-        "UG",
-        "PG",
-        "Professional"
-      ],
-      "eligibility": "Sadharmik (needy Jain community) families facing financial difficulty. Scholarship support up to Class 12; beyond Class 12, support is given as interest-free loans for college/professional fees, repayable after a 3-year moratorium post-completion. Applications verified by a Karyakarta home visit.",
-      "incomeLimitINR": null,
-      "amount": "Scholarship up to Class 12; interest-free loans (repayable after a 3-year moratorium) for higher/professional education; amount based on the actual fee requirement",
-      "gender": "All",
-      "lastDate": null,
-      "applicationWindow": "Rolling; submit application with documents, followed by a Karyakarta visit and JEET office evaluation/approval",
-      "academicYear": "2025-26",
-      "applicationLink": "https://www.jeetindia.org/educational-assistance/",
-      "sourceUrls": [
-        "https://www.jeetindia.org/educational-assistance/",
-        "https://www.jaina.org/page/JEET/JAIN-EDUCATION-AND-EMPOWERMENT-TRUST-JEET.htm"
-      ],
-      "verified": false,
-      "notes": "Restricted to needy Jain (Sadharmik) families (religious minority). Based in Kandivali, Mumbai; national network of Karyakartas. Official page not fetchable during research (cert expired) but corroborated via official-site snippet and the JAINA listing. openToAll:false.",
-      "openToAll": false,
-      "sourceFile": "phase3-wave2.json",
-      "status": "check"
-    },
-    {
       "id": "raman-kant-munjal-scholarship",
       "name": "Raman Kant Munjal Scholarship",
       "provider": "Raman Kant Munjal Foundation (funded by Hero FinCorp, Hero Group)",
@@ -13814,7 +13778,7 @@
       "incomeLimitINR": 500000,
       "amount": "INR 50,000 (fixed)",
       "gender": "All",
-      "lastDate": "20 May 2025",
+      "lastDate": "16 April 2025",
       "applicationWindow": "Annual cycle; most recent applications closed 20 May 2025",
       "academicYear": "2025-26",
       "applicationLink": "https://www.buddy4study.com/page/flipkart-foundation-scholarship-program",
@@ -13827,39 +13791,6 @@
       "sourceFile": "phase3-wave2.json",
       "status": "check",
       "estPeriod": "most recent applications closed 20 May 2025"
-    },
-    {
-      "id": "gosports-unstoppable-women-athletes",
-      "name": "Unstoppable - Karke Dikhaungi Scholarship for Women Athletes",
-      "provider": "GoSports Foundation (with HDFC Bank Parivartan)",
-      "govLevel": "private",
-      "categories": [
-        "Sports",
-        "Female"
-      ],
-      "states": [
-        "All India"
-      ],
-      "studyLevels": [
-        "Coaching"
-      ],
-      "eligibility": "Deserving women athletes at state and national level across Olympic, Paralympic, Winter Games and Motorsports disciplines; also supports women coaches. Selected on athletic performance and potential.",
-      "incomeLimitINR": null,
-      "amount": "Rs 5-10 lakh per year to women athletes; Rs 5 lakh to coaches (disbursed in two phases)",
-      "gender": "Female",
-      "lastDate": null,
-      "applicationWindow": "Periodic cohorts; check GoSports / HDFC Parivartan for an open window",
-      "academicYear": "2025-26",
-      "applicationLink": "https://gosports.in/programmes/",
-      "sourceUrls": [
-        "https://unstop.com/blog/hdfc-gosports-scholarship-for-female-athletes",
-        "https://www.hdfcbank.com/personal/about-us/news-room/press-release/2022/q2/hdfc-bank-parivartan-launches-scholarship-to-support-national-and-international-level-women-athletes"
-      ],
-      "verified": false,
-      "notes": "Women-only sports scholarship by GoSports with HDFC Bank Parivartan CSR; nationwide. Selection by athletic merit, so not open to all; openToAll:false. Could not confirm an exact current open window from the official page.",
-      "openToAll": false,
-      "sourceFile": "phase3-wave2.json",
-      "status": "check"
     },
     {
       "id": "india-fellow-social-leadership-program",
@@ -14116,6 +14047,881 @@
       "sourceFile": "phase3-wave2.json",
       "status": "check",
       "estPeriod": "Tentatively notified around July-August each year (offline application)"
+    },
+    {
+      "id": "acm-india-anveshan-setu",
+      "name": "ACM India Anveshan Setu Fellowship (PhD Student Visitor Program)",
+      "provider": "ACM India",
+      "govLevel": "funding",
+      "categories": [
+        "Research",
+        "Merit"
+      ],
+      "states": [
+        "All India"
+      ],
+      "studyLevels": [
+        "PhD/Research"
+      ],
+      "eligibility": "Any full-time or part-time enrolled/registered Computer Science / IT PhD student at an institution in India (ACM membership not required). Preference to applicants whose research interests directly overlap with the host mentor's.",
+      "incomeLimitINR": null,
+      "amount": "Fellowship support for a research visit to a host mentor's institute (min. 4 weeks/visit) — covers travel and local hospitality (hostel/guest-house accommodation and mess/canteen), plus desk/lab/library/internet access. See official page for current support amounts.",
+      "gender": "All",
+      "lastDate": null,
+      "applicationWindow": "Annual; applications typically open ~September and close ~mid-October (deadline has varied Oct–Jan by year); Fellows announced ~November; visits run November–March.",
+      "academicYear": "2025-26",
+      "applicationLink": "https://india.acm.org/research/anveshan-setu",
+      "sourceUrls": [
+        "https://india.acm.org/research/anveshan-setu",
+        "https://www.acm.org/articles/acm-india-bulletins/2023/anveshan-setu-2024-fellowships"
+      ],
+      "verified": true,
+      "notes": "Real ACM India research-mobility fellowship for CS/IT PhD students (running since 2021). Lets a PhD student spend time with a chosen host faculty outside their parent institute. Apply via the official ACM India Anveshan Setu page.",
+      "openToAll": true,
+      "sourceFile": "phase3-wave2.json",
+      "status": "check",
+      "estPeriod": "applications typically open ~September and close ~mid-October"
+    },
+    {
+      "id": "microsoft-research-india-phd-award",
+      "name": "Microsoft Research India PhD Award",
+      "provider": "Microsoft Research India",
+      "govLevel": "private",
+      "categories": [
+        "Research",
+        "Merit"
+      ],
+      "states": [
+        "All India"
+      ],
+      "studyLevels": [
+        "PhD/Research"
+      ],
+      "eligibility": "Full-time PhD students at partner Indian institutes (e.g., IISc) in Computer Science and related disciplines, with research aligned to MSRI focus areas. Nominated via institute (limited-submission award).",
+      "incomeLimitINR": null,
+      "amount": "One-time grant of INR 10 lakh covering a mandatory 3-month MSRI internship and academic/professional development",
+      "gender": "All",
+      "lastDate": null,
+      "applicationWindow": "Annual; nomination-based via institute (recent cycle closed ~May).",
+      "academicYear": "2025-26",
+      "applicationLink": "https://www.microsoft.com/en-us/research/academic-program/research-fellows-program-at-microsoft-research-india/",
+      "sourceUrls": [
+        "https://odaa.iisc.ac.in/microsoft-research-india-phd-award/"
+      ],
+      "verified": true,
+      "notes": "Confirmed on official IISc ODAA limited-submission award page; annually active. University-nomination based.",
+      "openToAll": true,
+      "sourceFile": "phase3-wave2.json",
+      "status": "check"
+    },
+    {
+      "id": "google-phd-fellowship-india",
+      "name": "Google PhD Fellowship Program (India region)",
+      "provider": "Google Research",
+      "govLevel": "private",
+      "categories": [
+        "Research",
+        "Merit"
+      ],
+      "states": [
+        "All India"
+      ],
+      "studyLevels": [
+        "PhD/Research"
+      ],
+      "eligibility": "Full-time PhD students in computer science or adjacent fields at accredited Indian research institutions. Students cannot apply directly; must be nominated by their university (up to three nominations per university from India).",
+      "incomeLimitINR": null,
+      "amount": "Early-stage: up to 4-year fellowship with US$50K for stipend and research; late-stage: 1-year fellowship with US$10K",
+      "gender": "All",
+      "lastDate": null,
+      "applicationWindow": "Annual; nomination window ~March-April.",
+      "academicYear": "2025-26",
+      "applicationLink": "https://research.google/programs-and-events/phd-fellowship/",
+      "sourceUrls": [
+        "https://research.google/programs-and-events/phd-fellowship/"
+      ],
+      "verified": true,
+      "notes": "Confirmed on official Google Research page; India is an explicitly offered region. University-nomination based.",
+      "openToAll": true,
+      "sourceFile": "phase3-wave2.json",
+      "status": "check"
+    },
+    {
+      "id": "tcs-research-scholar-program-rsp",
+      "name": "TCS Research Scholar Program (RSP)",
+      "provider": "Tata Consultancy Services (TCS)",
+      "govLevel": "private",
+      "categories": [
+        "Research",
+        "Merit"
+      ],
+      "states": [
+        "All India"
+      ],
+      "studyLevels": [
+        "PhD/Research"
+      ],
+      "eligibility": "Full-time PhD scholars (or dual-degree, 2nd/3rd year) at India's top ~100 institutes who have completed at least 2 semesters; max age 28 at admission; first-class record. Forwarded by department/research office.",
+      "incomeLimitINR": null,
+      "amount": "Monthly stipend (~INR 91,000-1,26,750 by year) plus travel/contingency and overseas-study support; total package over INR 47 lakh per scholar",
+      "gender": "All",
+      "lastDate": null,
+      "applicationWindow": "Invitations to institutes twice yearly (January and July); deadlines vary by institute.",
+      "academicYear": "2025-26",
+      "applicationLink": "https://www.tcs.com/who-we-are/newsroom/press-release/research-scholarship-program-computer-science-phds-india",
+      "sourceUrls": [
+        "https://www.tcs.com/who-we-are/newsroom/press-release/research-scholarship-program-computer-science-phds-india",
+        "https://odaa.iisc.ac.in/tcs-phd-research-scholar-program/"
+      ],
+      "verified": true,
+      "notes": "Confirmed via official TCS press releases + IISc ODAA. Apply via institute; contact tcs.rsp@tcs.com.",
+      "openToAll": true,
+      "sourceFile": "phase3-wave2.json",
+      "status": "check"
+    },
+    {
+      "id": "adobe-india-ai-research-fellowship",
+      "name": "Adobe India AI Research Fellowship",
+      "provider": "Adobe Research (Adobe India)",
+      "govLevel": "private",
+      "categories": [
+        "Research",
+        "Merit"
+      ],
+      "states": [
+        "All India"
+      ],
+      "studyLevels": [
+        "PhD/Research"
+      ],
+      "eligibility": "Full-time PhD candidates at recognized Indian universities with at least 12 months remaining, with a strong record in AI/ML, computer vision, NLP, generative models, agents, HCI, or databases/systems.",
+      "incomeLimitINR": null,
+      "amount": "INR 12,00,000 stipend for one year, plus one year of Adobe Creative Cloud / Firefly access",
+      "gender": "All",
+      "lastDate": null,
+      "applicationWindow": "Annual; deadline ~April.",
+      "academicYear": "2025-26",
+      "applicationLink": "https://research.adobe.com/india-ai-research-fellowship/",
+      "sourceUrls": [
+        "https://research.adobe.com/india-ai-research-fellowship/"
+      ],
+      "verified": true,
+      "notes": "Current Adobe Research India PhD fellowship (the older Women-in-Technology page is discontinued). Merit-based.",
+      "openToAll": true,
+      "sourceFile": "phase3-wave2.json",
+      "status": "check",
+      "estPeriod": "deadline ~April"
+    },
+    {
+      "id": "intel-india-research-fellowship",
+      "name": "Intel India Research Fellowship Program",
+      "provider": "Intel India (Intel Labs India)",
+      "govLevel": "private",
+      "categories": [
+        "Research",
+        "Merit"
+      ],
+      "states": [
+        "All India"
+      ],
+      "studyLevels": [
+        "PhD/Research",
+        "PG"
+      ],
+      "eligibility": "Indian nationals; PhD/M.Tech students in penultimate/final year or recent post-docs, with authored papers, at selected institutes. University-nominated; application submitted by research guide.",
+      "incomeLimitINR": null,
+      "amount": "Up to INR 5.7 lakh for up to four years, including stipend, contingency grant and conference/travel grant",
+      "gender": "All",
+      "lastDate": null,
+      "applicationWindow": "Periodic; university-nomination based (email india_fellowship@intel.com).",
+      "academicYear": "2025-26",
+      "applicationLink": "https://www.intel.in/content/www/in/en/corporate/research-fellowship-program/how-to-apply.html",
+      "sourceUrls": [
+        "https://www.intel.in/content/www/in/en/corporate/research-fellowship-program/how-to-apply.html"
+      ],
+      "verified": false,
+      "notes": "Real India-specific Intel program (dedicated how-to-apply page) but current cycle/deadline not confirmable (intel.in 403-blocks). Confirm on the official page.",
+      "openToAll": true,
+      "sourceFile": "phase3-wave2.json",
+      "status": "check"
+    },
+    {
+      "id": "samsung-prism",
+      "name": "Samsung PRISM (Preparing and Inspiring Student Minds)",
+      "provider": "Samsung R&D Institute India - Bangalore (SRI-B)",
+      "govLevel": "private",
+      "categories": [
+        "Research",
+        "Merit"
+      ],
+      "states": [
+        "All India"
+      ],
+      "studyLevels": [
+        "UG",
+        "PG"
+      ],
+      "eligibility": "Engineering students (typically 2nd/3rd year UG, plus PG) and faculty at partner engineering colleges in India; clear a qualifying test for worklet assignment in AI/ML, IoT and 5G.",
+      "incomeLimitINR": null,
+      "amount": "Rewards/stipend on worklet completion plus certificates; patent/paper and internship/PPO consideration at SRI-B",
+      "gender": "All",
+      "lastDate": null,
+      "applicationWindow": "Rolling; register and apply for worklets via samsungprism.com.",
+      "academicYear": "2025-26",
+      "applicationLink": "https://www.samsungprism.com/",
+      "sourceUrls": [
+        "https://www.samsungprism.com/about",
+        "https://news.samsung.com/in/samsung-prism-industry-academia-program-successfully-drives-students-to-file-patents-expanding-to-70-engineering-colleges-in-india"
+      ],
+      "verified": true,
+      "notes": "Confirmed via official Samsung Newsroom India + samsungprism.com. Industry-academia research collaboration (UG/PG engineering).",
+      "openToAll": true,
+      "sourceFile": "phase3-wave2.json",
+      "status": "check"
+    },
+    {
+      "id": "heidelberg-laureate-forum",
+      "name": "Heidelberg Laureate Forum (HLF) - Young Researchers",
+      "provider": "Heidelberg Laureate Forum Foundation (HLFF)",
+      "govLevel": "funding",
+      "categories": [
+        "Research",
+        "Merit"
+      ],
+      "states": [
+        "All India"
+      ],
+      "studyLevels": [
+        "UG",
+        "PG",
+        "PhD/Research"
+      ],
+      "eligibility": "Young researchers worldwide (including India) in mathematics and computer science at three levels: undergraduate/pre-master, graduate/PhD, and postdocs (PhD within last 5 years). 200 spots.",
+      "incomeLimitINR": null,
+      "amount": "Fully funded for accepted participants: accommodation, meals, shuttle; international travel grants available on request. No application fee.",
+      "gender": "All",
+      "lastDate": null,
+      "applicationWindow": "Applications ~November-February for the September forum.",
+      "academicYear": "2025-26",
+      "applicationLink": "https://application.heidelberg-laureate-forum.org/",
+      "sourceUrls": [
+        "https://www.heidelberg-laureate-forum.org/young-researchers/faq/"
+      ],
+      "verified": true,
+      "notes": "Annual forum bringing young CS/maths researchers together with laureates. Open worldwide, no nationality restriction.",
+      "openToAll": true,
+      "sourceFile": "phase3-wave2.json",
+      "status": "check",
+      "estPeriod": "Applications ~November-February for the September forum"
+    },
+    {
+      "id": "lindau-nobel-laureate-meetings",
+      "name": "Lindau Nobel Laureate Meetings - Young Scientists Programme",
+      "provider": "Council/Foundation for the Lindau Nobel Laureate Meetings (India route via DST)",
+      "govLevel": "funding",
+      "categories": [
+        "Research",
+        "Merit"
+      ],
+      "states": [
+        "All India"
+      ],
+      "studyLevels": [
+        "UG",
+        "PG",
+        "PhD/Research"
+      ],
+      "eligibility": "Undergraduate, master and doctoral students and young postdocs (Indian route: under 35), in the year's discipline (Physics/Chemistry/Medicine, periodically Economics). Indian applicants nominated via DST.",
+      "incomeLimitINR": null,
+      "amount": "Participation in the week-long meeting with ~75 Nobel Laureates; DST provides travel/participation support for selected Indian participants.",
+      "gender": "All",
+      "lastDate": null,
+      "applicationWindow": "Indian nominations via DST, ~September-October.",
+      "academicYear": "2025-26",
+      "applicationLink": "https://www.lindau-nobel.org/young-scientists/",
+      "sourceUrls": [
+        "https://www.lindau-nobel.org/young-scientists/",
+        "https://dst.gov.in/news/75th-lindau-nobel-laureates-meeting-advertisement"
+      ],
+      "verified": true,
+      "notes": "Annual since 1951. Indian young scientists apply via DST (academic-partner route).",
+      "openToAll": true,
+      "sourceFile": "phase3-wave2.json",
+      "status": "check",
+      "estPeriod": "Indian nominations via DST, ~September-October"
+    },
+    {
+      "id": "acm-w-conference-scholarship",
+      "name": "ACM-W Scholarship for Attendance of Research Conferences",
+      "provider": "ACM-W (ACM Women in Computing)",
+      "govLevel": "funding",
+      "categories": [
+        "Research",
+        "Merit",
+        "Female"
+      ],
+      "states": [
+        "All India"
+      ],
+      "studyLevels": [
+        "UG",
+        "PG",
+        "PhD/Research"
+      ],
+      "eligibility": "Women undergraduate and graduate students in computer science and related programs, worldwide (including India). Need not be presenting a paper. One-time award.",
+      "incomeLimitINR": null,
+      "amount": "Up to US$600 (intra-continental) or US$1200 (intercontinental) conference travel.",
+      "gender": "Female",
+      "lastDate": null,
+      "applicationWindow": "Six cycles/year: 15 Feb, 15 Apr, 15 Jun, 15 Aug, 15 Oct, 15 Dec.",
+      "academicYear": "2025-26",
+      "applicationLink": "https://women.acm.org/scholarships/",
+      "sourceUrls": [
+        "https://women.acm.org/scholarships/"
+      ],
+      "verified": true,
+      "notes": "Women-only conference-travel scholarship, no geographic restriction. Requires an ACM web account.",
+      "openToAll": false,
+      "sourceFile": "phase3-wave2.json",
+      "status": "check",
+      "estPeriod": "Six cycles/year: 15 Feb, 15 Apr, 15 Jun, 15 Aug, 15 Oct, 15 Dec"
+    },
+    {
+      "id": "acm-india-iarcs-travel-grant",
+      "name": "ACM India-IARCS Travel Grants",
+      "provider": "IARCS (Indian Association for Research in Computing Science), sponsored by ACM India",
+      "govLevel": "funding",
+      "categories": [
+        "Research",
+        "Merit"
+      ],
+      "states": [
+        "All India"
+      ],
+      "studyLevels": [
+        "PG",
+        "PhD/Research"
+      ],
+      "eligibility": "Students or faculty at an academic institution in India; preference to graduate students presenting original research at conferences OUTSIDE India. Faculty from well-funded institutions generally excluded.",
+      "incomeLimitINR": null,
+      "amount": "Normally up to INR 60,000 (max INR 1,00,000), covering travel, registration and accommodation.",
+      "gender": "All",
+      "lastDate": null,
+      "applicationWindow": "Rolling, no fixed deadline; decisions in ~4-6 weeks.",
+      "academicYear": "2025-26",
+      "applicationLink": "https://www.iarcs.org.in/activities/grants.php",
+      "sourceUrls": [
+        "https://www.iarcs.org.in/activities/grants.php"
+      ],
+      "verified": true,
+      "notes": "Rolling travel grant for computing conferences outside India. Contact travelgrants@iarcs.org.in.",
+      "openToAll": true,
+      "sourceFile": "phase3-wave2.json",
+      "status": "check",
+      "estPeriod": "decisions in ~4-6 weeks"
+    },
+    {
+      "id": "acm-india-research-facilitation-grant",
+      "name": "ACM India Research Facilitation Grant (RFG)",
+      "provider": "ACM India",
+      "govLevel": "funding",
+      "categories": [
+        "Research",
+        "Merit"
+      ],
+      "states": [
+        "All India"
+      ],
+      "studyLevels": [
+        "PG",
+        "PhD/Research"
+      ],
+      "eligibility": "PhD students, Masters students (with thesis work), postdocs, and early-career faculty in India, especially from institutions with limited research funding. ACM membership not required.",
+      "incomeLimitINR": null,
+      "amount": "Covers open-access publication charges, attendance at invitation-only seminars/workshops/summer schools (e.g. Dagstuhl), and A/A* venue page costs.",
+      "gender": "All",
+      "lastDate": null,
+      "applicationWindow": "Open throughout the year (rolling).",
+      "academicYear": "2025-26",
+      "applicationLink": "https://india.acm.org/research/research-facilitation-grant",
+      "sourceUrls": [
+        "https://india.acm.org/research/research-facilitation-grant",
+        "https://www.acm.org/articles/acm-india-bulletins/2023/acm-india-research-facilitation-grant"
+      ],
+      "verified": true,
+      "notes": "Funds publication/open-access costs and invitation-only research events (not travel). Rolling.",
+      "openToAll": true,
+      "sourceFile": "phase3-wave2.json",
+      "status": "check"
+    },
+    {
+      "id": "acm-sighpc-computational-data-science-fellowship",
+      "name": "ACM SIGHPC Computational & Data Science Fellowship",
+      "provider": "ACM SIGHPC",
+      "govLevel": "funding",
+      "categories": [
+        "Research",
+        "Merit",
+        "Female"
+      ],
+      "states": [
+        "All India"
+      ],
+      "studyLevels": [
+        "PhD/Research",
+        "PG"
+      ],
+      "eligibility": "Graduate students (Master's/PhD) in computational or data science worldwide (including India), less than half-way through their program; must be a woman and/or member of an underrepresented group in computing in their country. Advisor nomination required.",
+      "incomeLimitINR": null,
+      "amount": "US$20,000 per year (adjusted by country price level); PhD up to 4 years, Master's up to 2 years.",
+      "gender": "All",
+      "lastDate": null,
+      "applicationWindow": "Annual; nominations ~March-May.",
+      "academicYear": "2025-26",
+      "applicationLink": "https://www.sighpc.org/opportunities/fellowships/how-to-nominate",
+      "sourceUrls": [
+        "https://www.sighpc.org/opportunities/fellowships"
+      ],
+      "verified": true,
+      "notes": "Open worldwide incl. India; for women and/or underrepresented groups in computing; advisor nomination required.",
+      "openToAll": false,
+      "sourceFile": "phase3-wave2.json",
+      "status": "check"
+    },
+    {
+      "id": "ieee-cass-predoctoral-grant",
+      "name": "IEEE CASS Pre-Doctoral Grants",
+      "provider": "IEEE Circuits and Systems Society (CASS)",
+      "govLevel": "funding",
+      "categories": [
+        "Research",
+        "Merit"
+      ],
+      "states": [
+        "All India"
+      ],
+      "studyLevels": [
+        "PhD/Research"
+      ],
+      "eligibility": "PhD students in a CASS field worldwide (including India); CAS Society member for at least 2 years; endorsed by a CASS-member advisor and host; not graduating within 1 year of deadline.",
+      "incomeLimitINR": null,
+      "amount": "US$2,500 each (up to ten/year) plus up to US$1,000 travel support to a CASS flagship conference.",
+      "gender": "All",
+      "lastDate": null,
+      "applicationWindow": "Two rounds per year.",
+      "academicYear": "2025-26",
+      "applicationLink": "https://ieee-cas.org/award/student-awards/ieee-cass-pre-doctoral-grants",
+      "sourceUrls": [
+        "https://ieee-cas.org/award/student-awards/ieee-cass-pre-doctoral-grants"
+      ],
+      "verified": true,
+      "notes": "Open worldwide incl. India; gated by CAS Society membership, not nationality.",
+      "openToAll": true,
+      "sourceFile": "phase3-wave2.json",
+      "status": "check"
+    },
+    {
+      "id": "ieee-eds-phd-fellowship",
+      "name": "IEEE EDS PhD Student Fellowship",
+      "provider": "IEEE Electron Devices Society (EDS)",
+      "govLevel": "funding",
+      "categories": [
+        "Research",
+        "Merit"
+      ],
+      "states": [
+        "All India"
+      ],
+      "studyLevels": [
+        "PhD/Research"
+      ],
+      "eligibility": "PhD-level students in the EDS field worldwide; at least one fellowship per region (Asia & Pacific includes India).",
+      "incomeLimitINR": null,
+      "amount": "US$5,000 plus travel and accommodation to attend IEDM.",
+      "gender": "All",
+      "lastDate": null,
+      "applicationWindow": "Annual cycle.",
+      "academicYear": "2025-26",
+      "applicationLink": "https://eds.ieee.org/education/student-fellowships",
+      "sourceUrls": [
+        "https://eds.ieee.org/education/student-fellowships"
+      ],
+      "verified": true,
+      "notes": "International with regional distribution incl. Asia & Pacific; Indian PhD students eligible.",
+      "openToAll": true,
+      "sourceFile": "phase3-wave2.json",
+      "status": "check"
+    },
+    {
+      "id": "ieee-cs-merwin-scholarship",
+      "name": "IEEE Computer Society Richard E. Merwin Student Scholarship",
+      "provider": "IEEE Computer Society",
+      "govLevel": "funding",
+      "categories": [
+        "Merit",
+        "Research"
+      ],
+      "states": [
+        "All India"
+      ],
+      "studyLevels": [
+        "UG",
+        "PG",
+        "PhD/Research"
+      ],
+      "eligibility": "UG (final two years) or graduate students in EE/CompE/CS/related; active IEEE Computer Society member; min GPA 2.5/4.0 (or 60%); at least 1 year remaining. Worldwide incl. India.",
+      "incomeLimitINR": null,
+      "amount": "Up to US$1,000 per award.",
+      "gender": "All",
+      "lastDate": null,
+      "applicationWindow": "Two cycles/year: 30 April and 30 September.",
+      "academicYear": "2025-26",
+      "applicationLink": "https://www.computer.org/volunteering/awards/scholarships/merwin",
+      "sourceUrls": [
+        "https://www.computer.org/volunteering/awards/scholarships/merwin"
+      ],
+      "verified": true,
+      "notes": "Open to Indian students with IEEE Computer Society membership; recognizes leadership in IEEE/CS activities.",
+      "openToAll": true,
+      "sourceFile": "phase3-wave2.json",
+      "status": "check",
+      "estPeriod": "Two cycles/year: 30 April and 30 September"
+    },
+    {
+      "id": "iasc-insa-nasi-summer-research-fellowship",
+      "name": "Science Academies' Summer Research Fellowship Programme (SRFP)",
+      "provider": "Indian Academy of Sciences (IASc), INSA and NASI",
+      "govLevel": "funding",
+      "categories": [
+        "Research",
+        "Merit"
+      ],
+      "states": [
+        "All India"
+      ],
+      "studyLevels": [
+        "UG",
+        "PG",
+        "PhD/Research"
+      ],
+      "eligibility": "Students and teachers from UGC/AICTE/MCI-affiliated institutions across India in science, engineering and medicine (e.g. II yr BS/BSc, I yr MS/MSc, II/III yr BE/BTech, through pre-PhD).",
+      "incomeLimitINR": null,
+      "amount": "Two-month fellowship at a host research institution with ~INR 10,000/month stipend plus round-trip train fare; ~2000/year.",
+      "gender": "All",
+      "lastDate": null,
+      "applicationWindow": "Opens ~November; closes ~31 January; results ~late April.",
+      "academicYear": "2025-26",
+      "applicationLink": "https://www.ias.ac.in/Initiatives/Summer_Research_Fellowship_Programme/",
+      "sourceUrls": [
+        "https://webjapps.ias.ac.in/SEP/SummerFellowships.jsp"
+      ],
+      "verified": true,
+      "notes": "Run jointly by the three Indian science academies; a major summer research-internship route for students.",
+      "openToAll": true,
+      "sourceFile": "phase3-wave2.json",
+      "status": "check",
+      "estPeriod": "closes ~31 January · results ~late April"
+    },
+    {
+      "id": "inae-mentoring-engineering-students",
+      "name": "INAE Mentoring of Engineering Students by INAE Fellows",
+      "provider": "Indian National Academy of Engineering (INAE)",
+      "govLevel": "funding",
+      "categories": [
+        "Research",
+        "Merit"
+      ],
+      "states": [
+        "All India"
+      ],
+      "studyLevels": [
+        "UG"
+      ],
+      "eligibility": "Meritorious 3rd/4th-year UG engineering students at AICTE/MoE-recognized institutions, minimum first class. Mentee must be from a different institution than the mentor.",
+      "incomeLimitINR": null,
+      "amount": "INR 10,000 to the student (INR 5,000/month for up to 2 months) on completion plus certificate. ~60 students/year.",
+      "gender": "All",
+      "lastDate": null,
+      "applicationWindow": "Annual; ~closes early May.",
+      "academicYear": "2025-26",
+      "applicationLink": "https://www.inae.in/mentoring-of-engineering-students-by-inae-fellows/",
+      "sourceUrls": [
+        "https://www.inae.in/mentoring-of-engineering-students-by-inae-fellows/"
+      ],
+      "verified": true,
+      "notes": "Joint student+mentor application emailed to projects.p1@inae.in. UG engineering only.",
+      "openToAll": true,
+      "sourceFile": "phase3-wave2.json",
+      "status": "check",
+      "estPeriod": "~closes early May"
+    },
+    {
+      "id": "inae-innovative-student-projects-award",
+      "name": "INAE Innovative Student Projects Award",
+      "provider": "Indian National Academy of Engineering (INAE)",
+      "govLevel": "funding",
+      "categories": [
+        "Research",
+        "Merit"
+      ],
+      "states": [
+        "All India"
+      ],
+      "studyLevels": [
+        "UG",
+        "PG",
+        "PhD/Research"
+      ],
+      "eligibility": "Bachelor's, Master's and Doctoral engineering projects/theses completed within AY 2022-23 to 2025-26. Institution-nominated (not direct student application).",
+      "incomeLimitINR": null,
+      "amount": "Cash award + citation: Doctoral INR 15,000; Master's/Bachelor's INR 10,000 per team. Winners inducted as INAE Student-Member for 5 years.",
+      "gender": "All",
+      "lastDate": null,
+      "applicationWindow": "Annual; ~closes July.",
+      "academicYear": "2025-26",
+      "applicationLink": "https://www.inae.in/innovative-student-projects-award/",
+      "sourceUrls": [
+        "https://www.inae.in/innovative-student-projects-award/"
+      ],
+      "verified": true,
+      "notes": "Institution-nominated (Principal/Dean/HoD/Director); emailed to projects.p1@inae.in.",
+      "openToAll": true,
+      "sourceFile": "phase3-wave2.json",
+      "status": "check",
+      "estPeriod": "~closes July"
+    },
+    {
+      "id": "daad-research-grants-doctoral-germany",
+      "name": "DAAD Research Grants - Doctoral Programmes in Germany (PhD)",
+      "provider": "DAAD (German Academic Exchange Service)",
+      "govLevel": "funding",
+      "categories": [
+        "Research",
+        "Merit"
+      ],
+      "states": [
+        "All India"
+      ],
+      "studyLevels": [
+        "PhD/Research"
+      ],
+      "eligibility": "Indian applicants with a Master's (most recent degree within 6 years); must not have lived in Germany over 15 months; requires an invitation from a German professor or a place in a structured PhD programme.",
+      "incomeLimitINR": null,
+      "amount": "~EUR 1,300/month plus travel allowance, language-course funding, research allowance, insurance, and family allowances; non-taxable.",
+      "gender": "All",
+      "lastDate": null,
+      "applicationWindow": "Annual; deadline ~October for an October start the following year.",
+      "academicYear": "2025-26",
+      "applicationLink": "https://www.daad.in/en/study-research-in-germany/studying-in-germany/daad-scholarships/research-grants-doctoral-degree-in-germany-phd/",
+      "sourceUrls": [
+        "https://www.daad.in/en/study-research-in-germany/studying-in-germany/daad-scholarships/research-grants-doctoral-degree-in-germany-phd/"
+      ],
+      "verified": true,
+      "notes": "Confirmed on official DAAD India page. Distinct from the EPOS programme. Open to Indian nationals for PhD in Germany.",
+      "openToAll": true,
+      "sourceFile": "phase3-wave2.json",
+      "status": "check",
+      "estPeriod": "deadline ~October for an October start the following year"
+    },
+    {
+      "id": "raman-charpak-fellowship",
+      "name": "Raman-Charpak Fellowship (RCF)",
+      "provider": "CEFIPRA (Indo-French Centre for the Promotion of Advanced Research)",
+      "govLevel": "funding",
+      "categories": [
+        "Research",
+        "Merit"
+      ],
+      "states": [
+        "All India"
+      ],
+      "studyLevels": [
+        "PhD/Research"
+      ],
+      "eligibility": "Indian citizens residing in India, registered for a PhD (2nd or 3rd year) at a recognized institute; age limit 30. Home-institution pre-authorization required. 2-5 month research stay in France.",
+      "incomeLimitINR": null,
+      "amount": "EUR 1,710/month (daily expenses, local travel, accommodation, social security), plus round-trip airfare, insurance, visa/registration and academic-event support.",
+      "gender": "All",
+      "lastDate": null,
+      "applicationWindow": "Annual call; deadline ~December.",
+      "academicYear": "2025-26",
+      "applicationLink": "https://www.cefipra.org/",
+      "sourceUrls": [
+        "https://www.cefipra.org/",
+        "https://www.csir.res.in/en/News/Call-for-proposals/Announcements/raman-charpak-fellowship-rcf-2025-last-date-10122025"
+      ],
+      "verified": true,
+      "notes": "CEFIPRA (Indo-French binational body). Confirmed active. For Indian PhD students to do research in France.",
+      "openToAll": true,
+      "sourceFile": "phase3-wave2.json",
+      "status": "check",
+      "estPeriod": "deadline ~December"
+    },
+    {
+      "id": "charpak-summer-training-scholarship",
+      "name": "Charpak Summer Training Scholarship",
+      "provider": "Campus France India / French Institute in India",
+      "govLevel": "funding",
+      "categories": [
+        "Research",
+        "Merit"
+      ],
+      "states": [
+        "All India"
+      ],
+      "studyLevels": [
+        "UG",
+        "PG"
+      ],
+      "eligibility": "Indian nationals in a Bachelor's/Master's at an Indian institution, under 30, with an invitation from a French lab and an NOC from their university. 1-2 month research/lab internship in France (May-August).",
+      "incomeLimitINR": null,
+      "amount": "EUR 700/month for up to 2 months, plus student-visa fee waiver and Campus France procedure-fee waiver (travel/accommodation/insurance not covered).",
+      "gender": "All",
+      "lastDate": null,
+      "applicationWindow": "Annual; ~opens late year for the summer.",
+      "academicYear": "2025-26",
+      "applicationLink": "https://www.inde.campusfrance.org/france-excellence-charpak-summer-training-scholarship",
+      "sourceUrls": [
+        "https://www.inde.campusfrance.org/france-excellence-charpak-summer-training-scholarship"
+      ],
+      "verified": true,
+      "notes": "Campus France / French Embassy (binational). The current name of the former 'Charpak Lab Internship'.",
+      "openToAll": true,
+      "sourceFile": "phase3-wave2.json",
+      "status": "check"
+    },
+    {
+      "id": "khorana-program-for-scholars",
+      "name": "Khorana Program for Scholars",
+      "provider": "IUSSTF (Indo-US Science & Technology Forum) with WINStep Forward",
+      "govLevel": "funding",
+      "categories": [
+        "Research",
+        "Merit"
+      ],
+      "states": [
+        "All India"
+      ],
+      "studyLevels": [
+        "UG",
+        "PG"
+      ],
+      "eligibility": "Indian students at recognized institutions in biotechnology and allied fields (incl. computational sciences/ML). Pre-final-year UG/PG with CGPA 8.0/80%+ (65% MBBS); first-year, final-year and PhD students not eligible.",
+      "incomeLimitINR": null,
+      "amount": "Round-trip economy airfare, monthly stipend, and health insurance up to US$600 for a summer research stay in the USA.",
+      "gender": "All",
+      "lastDate": null,
+      "applicationWindow": "Annual call ~September-October.",
+      "academicYear": "2025-26",
+      "applicationLink": "https://iusstf.org/khorana-program-for-scholars",
+      "sourceUrls": [
+        "https://iusstf.org/khorana-program-for-scholars"
+      ],
+      "verified": true,
+      "notes": "IUSSTF (Indo-US binational forum). Summer research in the USA for Indian biotech/allied students.",
+      "openToAll": true,
+      "sourceFile": "phase3-wave2.json",
+      "status": "check",
+      "estPeriod": "Annual call ~September-October"
+    },
+    {
+      "id": "iusstf-viterbi-india-program",
+      "name": "IUSSTF-Viterbi Program (Viterbi-India)",
+      "provider": "IUSSTF with USC Viterbi School of Engineering",
+      "govLevel": "funding",
+      "categories": [
+        "Research",
+        "Merit"
+      ],
+      "states": [
+        "All India"
+      ],
+      "studyLevels": [
+        "UG",
+        "PG"
+      ],
+      "eligibility": "Indian students: 3rd year of a 4-year Bachelor's, 3rd/4th year of a 5-year Bachelor's, or 1st year of a Master's, in EE/ECE/Computer Engineering/CS/Computational Sciences, CGPA 8.5+ (80%+).",
+      "incomeLimitINR": null,
+      "amount": "Stipend, airfare, and accommodation for an 8-week summer research stay at USC Viterbi (~mid-May to mid-July).",
+      "gender": "All",
+      "lastDate": null,
+      "applicationWindow": "Annual; Summer cohort deadline ~December.",
+      "academicYear": "2025-26",
+      "applicationLink": "https://iusstf.org/iusstf-viterbi-program",
+      "sourceUrls": [
+        "https://iusstf.org/iusstf-viterbi-program",
+        "https://viterbischool.usc.edu/globalization/viterbi-india/viterbi-iusstf/"
+      ],
+      "verified": true,
+      "notes": "IUSSTF binational forum. Summer engineering/CS research at USC for Indian students.",
+      "openToAll": true,
+      "sourceFile": "phase3-wave2.json",
+      "status": "check",
+      "estPeriod": "Summer cohort deadline ~December"
+    },
+    {
+      "id": "schmidt-science-fellows",
+      "name": "Schmidt Science Fellows",
+      "provider": "Schmidt Sciences (with the Rhodes Trust)",
+      "govLevel": "funding",
+      "categories": [
+        "Research",
+        "Merit"
+      ],
+      "states": [
+        "All India"
+      ],
+      "studyLevels": [
+        "PhD/Research"
+      ],
+      "eligibility": "PhD candidates in natural sciences, engineering, mathematics or computing nominated by their PhD-awarding institution (a Nominating Partner). Indian students eligible via IISc Bangalore (the listed Indian nominating partner).",
+      "incomeLimitINR": null,
+      "amount": "US$110,000 per year postdoctoral stipend (1-2 years).",
+      "gender": "All",
+      "lastDate": null,
+      "applicationWindow": "Annual nomination-based cycle (via partner institution).",
+      "academicYear": "2025-26",
+      "applicationLink": "https://schmidtsciencefellows.org/selection/how-to-apply/",
+      "sourceUrls": [
+        "https://schmidtsciencefellows.org/selection/who-can-apply/"
+      ],
+      "verified": true,
+      "notes": "Postdoctoral fellowship; open to Indians via nomination by a partner institution (IISc Bangalore). Not direct-apply.",
+      "openToAll": false,
+      "sourceFile": "phase3-wave2.json",
+      "status": "check"
+    },
+    {
+      "id": "aspire-leaders-program",
+      "name": "Aspire Leaders Program",
+      "provider": "Aspire Institute (co-created with Harvard University faculty)",
+      "govLevel": "funding",
+      "categories": [
+        "Merit"
+      ],
+      "states": [
+        "All India"
+      ],
+      "studyLevels": [
+        "UG",
+        "PG"
+      ],
+      "eligibility": "Aged 18-29; first-generation university students and/or from limited-income households; currently enrolled in or graduated from any college program; open globally including India.",
+      "incomeLimitINR": null,
+      "amount": "Free online leadership program (no cost); no monetary stipend.",
+      "gender": "All",
+      "lastDate": null,
+      "applicationWindow": "Annual cohorts (~mid-year deadline).",
+      "academicYear": "2025-26",
+      "applicationLink": "https://www.aspireleaders.org/program/aspire-leaders-program/",
+      "sourceUrls": [
+        "https://www.aspireleaders.org/program/aspire-leaders-program/"
+      ],
+      "verified": true,
+      "notes": "Free Harvard-linked leadership program; for first-generation and/or limited-income students. Not a cash grant.",
+      "openToAll": false,
+      "sourceFile": "phase3-wave2.json",
+      "status": "check"
     }
   ]
 }
