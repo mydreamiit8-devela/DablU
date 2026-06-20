@@ -53,6 +53,7 @@
     .toolbar{display:flex;gap:10px;align-items:center;margin-top:18px;flex-wrap:wrap}
     .toolbar .sp{flex:1}
     .note{color:var(--muted);font-size:12.5px;margin-top:8px}
+    .sec-divider{margin:34px 0 14px;padding-top:22px;border-top:2px dashed var(--line);font-family:"Poppins",sans-serif;font-size:17px;font-weight:800;color:var(--ink)}
     @media(max-width:640px){.grid2{grid-template-columns:1fr}}
     /* login-history popup */
     .hist-back{display:none;position:fixed;inset:0;background:rgba(31,37,71,.5);z-index:50;align-items:flex-start;justify-content:center;padding:50px 16px;overflow:auto}
@@ -64,7 +65,7 @@
   </style>
 </head>
 <body>
-  <div class="top"><div class="wrap"><div class="logo"><img src="assets/curaj-logo.png?v=105" alt="CURAJ" /></div>
+  <div class="top"><div class="wrap"><div class="logo"><img src="assets/curaj-logo.png?v=112" alt="CURAJ" /></div>
     <div><h1>CURAJ Portal — Admin</h1><div class="sub">Scholarship usage statistics</div></div>
     <span class="rolepill" id="rolepill" style="display:none"></span>
     <a class="backlink" href="index.html">← Back to portal</a>
@@ -104,6 +105,13 @@
         <div style="overflow:auto;max-height:380px;margin-top:12px"><table id="appsTable"></table></div>
         <div class="toolbar"><button class="btn sm ghost" id="appscsv" style="display:none">⬇ Download applications (Excel)</button></div>
       </div>
+      <div class="sec-divider" id="suggDivider" style="display:none">💡 Student suggestions</div>
+      <div class="panel" id="suggPanel" style="margin-top:0;display:none">
+        <h3>Scholarships students think we've missed</h3>
+        <p class="note" id="suggSummary"></p>
+        <div style="overflow:auto;max-height:380px;margin-top:6px"><table id="suggTable"></table></div>
+        <div class="toolbar"><button class="btn sm ghost" id="suggcsv" style="display:none">⬇ Download suggestions (Excel)</button></div>
+      </div>
       <div class="toolbar">
         <button class="btn sm" id="refresh">↻ Refresh</button>
         <span class="sp"></span>
@@ -116,7 +124,7 @@
   <div id="hist-back" class="hist-back"><div id="hist" class="hist-modal"></div></div>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
-  <script src="assets/admin.js?v=105"></script>
+  <script src="assets/admin.js?v=112"></script>
   <script>document.getElementById("hist-back").addEventListener("click",function(e){if(e.target===this)this.style.display="none";});</script>
 </body>
 </html>

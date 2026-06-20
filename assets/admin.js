@@ -17,13 +17,15 @@
   let creds = null;   // kept in memory only (not stored) — refresh re-uses, page reload = re-login
   let lastData = null;
   let lastApps = null;
+  let lastSugg = null;
 
   $("go").addEventListener("click", login);
   $("p").addEventListener("keydown", (e) => { if (e.key === "Enter") login(); });
   $("refresh").addEventListener("click", () => creds && load(creds.u, creds.p, true));
-  $("logout").addEventListener("click", () => { creds = null; lastData = null; lastApps = null; $("dash").style.display = "none"; $("login").style.display = "block"; $("rolepill").style.display = "none"; $("appsPanel").style.display = "none"; $("u").value = $("p").value = ""; });
+  $("logout").addEventListener("click", () => { creds = null; lastData = null; lastApps = null; lastSugg = null; $("dash").style.display = "none"; $("login").style.display = "block"; $("rolepill").style.display = "none"; $("appsPanel").style.display = "none"; $("suggPanel").style.display = "none"; $("suggDivider").style.display = "none"; $("u").value = $("p").value = ""; });
   $("csv").addEventListener("click", exportCSV);
   $("appscsv").addEventListener("click", exportAppsCSV);
+  $("suggcsv").addEventListener("click", exportSuggestions);
 
   async function login() { load($("u").value.trim(), $("p").value, false); }
 
@@ -75,7 +77,29 @@
           + `<td>${(r.logins > 0) ? `<button class="btn sm ghost histbtn" data-enr="${esc(r.enrollment)}">View</button>` : ""}</td></tr>`).join("");
       $("roster").querySelectorAll(".histbtn").forEach((b) => b.addEventListener("click", () => showHistory(b.dataset.enr)));
     }
-    if (full) loadApplications(); else $("appsPanel").style.display = "none";
+    if (full) { loadApplications(); loadSuggestions(); } else { $("appsPanel").style.display = "none"; $("suggPanel").style.display = "none"; $("suggDivider").style.display = "none"; }
+  }
+
+  async function loadSuggestions() {
+    const { data, error } = await sb.rpc("admin_suggestions", { p_user: creds.u, p_pass: creds.p });
+    if (error || !data || !data.ok) { $("suggPanel").style.display = "none"; $("suggDivider").style.display = "none"; return; }
+    lastSugg = data;
+    $("suggDivider").style.display = "block";
+    $("suggPanel").style.display = "block";
+    $("suggcsv").style.display = (data.items && data.items.length) ? "inline-block" : "none";
+    $("suggSummary").textContent = `${data.total} suggestion${data.total === 1 ? "" : "s"} submitted by students`;
+    const dash = (v) => (v == null || v === "") ? "—" : esc(v);
+    $("suggTable").innerHTML = "<tr><th>#</th><th>Enrolment</th><th>Scholarship suggested</th><th>Provider</th><th>Link / details</th><th>Email</th><th>When</th></tr>" +
+      (data.items || []).map((r, i) => `<tr><td>${i + 1}</td><td>${dash(r.enrollment ? String(r.enrollment).toUpperCase() : "")}</td><td>${dash(r.scheme)}</td><td>${dash(r.provider)}</td><td>${dash(r.note)}</td><td>${dash(r.contact)}</td><td>${esc(fmt(r.at))}</td></tr>`).join("");
+  }
+
+  function exportSuggestions() {
+    if (!lastSugg || !lastSugg.items) return;
+    const head = ["Enrolment", "Scholarship suggested", "Provider", "Link / details", "Email", "Submitted at"];
+    const rows = lastSugg.items.map((r) => [
+      String(r.enrollment || "").toUpperCase(), r.scheme, r.provider, r.note, r.contact, fmt(r.at),
+    ]);
+    downloadSheet([head, ...rows], "Suggestions", "curaj-scholarship-suggestions");
   }
 
   async function loadApplications() {

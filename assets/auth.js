@@ -56,16 +56,58 @@
     const u = Session.current();
     if (u) {
       const who = u.enrollment ? esc(String(u.enrollment).toUpperCase()) : esc(u.contact);
-      area.innerHTML = `<div class="auth-user"><div class="auth-toprow"><span class="hi">👋 ${who}</span><button class="auth-btn ghost" id="edit-btn">Edit profile</button><button class="auth-btn ghost" id="logout-btn">Log out</button></div><button class="apps-cta" id="apps-btn"><span class="ab-t">📝 My applications</span><span class="ab-s">(Please fill scholarship details, if you have submitted earlier)</span></button></div>`;
+      area.innerHTML = `<div class="auth-user"><div class="auth-toprow"><span class="hi">👋 ${who}</span><button class="auth-btn ghost" id="suggest-btn">💡 Suggestions</button><button class="auth-btn ghost" id="settings-btn">⚙ Settings</button></div><button class="apps-cta" id="apps-btn"><span class="ab-t">📝 My applications</span><span class="ab-s">(Please fill scholarship details, if you have submitted earlier)</span></button></div>`;
       { const nb = $("apps-note-bar"); if (nb) nb.innerHTML = ""; }
       $("apps-btn").addEventListener("click", showApplications);
-      $("edit-btn").addEventListener("click", showEditProfile);
-      $("logout-btn").addEventListener("click", () => { Session.clear(); renderAuthArea(); applyGate(); });
+      $("settings-btn").addEventListener("click", showSettings);
+      $("suggest-btn").addEventListener("click", showSuggestion);
     } else {
       area.innerHTML = `<button class="auth-btn" id="auth-open">Sign in / Register</button>`;
       $("auth-open").addEventListener("click", showLogin);
       { const nb = $("apps-note-bar"); if (nb) nb.innerHTML = ""; }
     }
+  }
+
+  // ---------------- settings (edit profile + log out) ----------------
+  function showSettings() {
+    if (!Session.current()) return showLogin();
+    open(shell("⚙ Settings", `
+      <p class="auth-sub">Manage your account.</p>
+      <div class="set-menu">
+        <button class="apply" id="set-edit" data-label="Edit profile">✏️ Edit profile</button>
+        <button class="details" id="set-logout" data-label="Log out">↩ Log out</button>
+      </div>`));
+    $("auth-x").onclick = close;
+    $("set-edit").onclick = () => showEditProfile();
+    $("set-logout").onclick = () => { Session.clear(); close(); renderAuthArea(); applyGate(); };
+  }
+
+  // ---------------- suggest a scholarship we may have missed ----------------
+  function showSuggestion() {
+    const u = Session.current(); if (!u) return showLogin();
+    open(shell("💡 Suggest a scholarship", `
+      <form id="sg-form" class="auth-form" autocomplete="off">
+        <label>Scholarship name<input id="sg-name" type="text" required placeholder="e.g. XYZ Foundation Merit Scholarship" /></label>
+        <label>Provider / organisation<input id="sg-prov" type="text" placeholder="Who offers it?" /></label>
+        <label>Link or any details<textarea id="sg-note" rows="2" placeholder="Official website link or anything that helps us find it"></textarea></label>
+        <div class="auth-err" id="sg-err"></div>
+        <button class="apply auth-submit" type="submit" data-label="Submit suggestion">Submit suggestion</button>
+      </form>`));
+    $("auth-x").onclick = close;
+    $("sg-form").onsubmit = async (e) => {
+      e.preventDefault();
+      const off = offline(); if (off) return err("sg-err", off);
+      const name = $("sg-name").value.trim(), prov = $("sg-prov").value.trim(), note = $("sg-note").value.trim();
+      if (name.length < 3) return err("sg-err", "Please enter the scholarship name (at least 3 characters).");
+      const btn = e.submitter || $("sg-form").querySelector("button"); busy(btn, true);
+      const { data, error } = await sb.rpc("add_suggestion", { p_contact: u.contact, p_scheme: name, p_provider: prov, p_note: note });
+      busy(btn, false);
+      if (error || !data || !data.ok) return err("sg-err", "Couldn't submit right now. Please try again.");
+      open(shell("Thank you! 🙏", `<p class="auth-sub">Your suggestion — <strong>${esc(name)}</strong> — has been received. We'll review it for the directory.</p>
+        <div class="auth-links"><a href="#" id="sg-again">Suggest another</a></div>`));
+      $("auth-x").onclick = close;
+      $("sg-again").onclick = (ev) => { ev.preventDefault(); showSuggestion(); };
+    };
   }
 
   // ---------------- login ----------------
@@ -117,7 +159,7 @@
   // ---------------- register (full profile + email OTP) ----------------
   function showRegister() {
     open(shell("Create your account", `
-      <p class="auth-sub">Your Enrollment Number will be verified. The form will then request only those details that are not already available with the University. All other information will be automatically fetched from your existing records.</p>
+      <p class="auth-sub">(Your Enrollment Number will be verified)</p>
       <form id="reg-form" class="auth-form" autocomplete="on">
         <label>Program level<select id="rg-track" required><option value="" disabled selected>Select your programme</option><option value="ug">UG</option><option value="pg">PG</option><option value="phd">PhD</option><option value="other">Other</option></select></label>
         <label>Enrolment number<span class="enr-row"><input id="rg-enr" type="text" required placeholder="Your CURAJ enrolment number" autocomplete="off" /><button type="button" id="rg-verify" class="btn ghost enr-verify">Verify</button></span></label>

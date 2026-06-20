@@ -1132,41 +1132,6 @@
       "openToAll": true
     },
     {
-      "id": "ntse-national-talent-search",
-      "name": "National Talent Search Examination (NTSE) Scholarship",
-      "provider": "National Council of Educational Research and Training (NCERT), Ministry of Education",
-      "govLevel": "central",
-      "categories": [
-        "General"
-      ],
-      "states": [
-        "All India"
-      ],
-      "studyLevels": [
-        "School",
-        "UG",
-        "PG"
-      ],
-      "eligibility": "Class X students selected through a two-stage examination (State/UT Stage-I and national Stage-II conducted by NCERT). Awardees receive scholarship continued through higher secondary, undergraduate and postgraduate study (PhD as per UGC norms).",
-      "incomeLimitINR": null,
-      "amount": "Rs 1,250 per month for Classes XI and XII; Rs 2,000 per month for UG and PG; doctoral level as per UGC norms.",
-      "gender": "All",
-      "lastDate": null,
-      "applicationWindow": "Scheme currently on hold — no fresh NTSE examination has been conducted since the 2020-21 cycle (the 2021-22 examination was postponed). Existing awardees' scholarships continue. Check NCERT site for revival status.",
-      "academicYear": "2025-26",
-      "applicationLink": "https://ncert.nic.in/national-talent-examination.php",
-      "sourceUrls": [
-        "https://ncert.nic.in/national-talent-examination.php",
-        "https://ncert.nic.in/pdf/programmes/NTSE/postponedNTSE.pdf",
-        "https://ncert.nic.in/pdf/programmes/NTSE/Information_Brochure_2019.pdf"
-      ],
-      "verified": true,
-      "notes": "STATUS: Effectively on hold/under review since 2021-22 — no new examination notified. NCERT continues to disburse scholarships to existing awardees. Listed for reference; new applications not currently open.",
-      "sourceFile": "05-moe-central.json",
-      "status": "check",
-      "openToAll": true
-    },
-    {
       "id": "pmss-ex-servicemen-wards-ksb",
       "name": "Prime Minister's Scholarship Scheme (PMSS) for Wards/Widows of Ex-Servicemen and Ex-Coast Guard Personnel",
       "provider": "Kendriya Sainik Board, Department of Ex-Servicemen Welfare, Ministry of Defence",
@@ -12530,43 +12495,6 @@
       "verified": true,
       "notes": "Confirmed active. Narrow eligibility (leprosy-affected colony residents) but open across India.",
       "openToAll": false,
-      "sourceFile": "phase3-wave2.json",
-      "status": "check"
-    },
-    {
-      "id": "sterling-wilson-solar-scholarship",
-      "name": "Sterling and Wilson Solar Scholarship",
-      "provider": "Sterling and Wilson Renewable Energy",
-      "govLevel": "private",
-      "categories": [
-        "General",
-        "Merit",
-        "BPL"
-      ],
-      "states": [
-        "All India"
-      ],
-      "studyLevels": [
-        "School",
-        "Diploma/ITI",
-        "UG",
-        "PG"
-      ],
-      "eligibility": "Indian nationals in Class 11/12, ITI, Diploma/Polytechnic, UG or PG with at least 50% marks in the previous academic year. Merit-cum-means based.",
-      "incomeLimitINR": 400000,
-      "amount": "Rs 10,000 to Rs 40,000 for one academic year depending on course",
-      "gender": "All",
-      "lastDate": null,
-      "applicationWindow": "Annual cycle on Vidyasaarathi",
-      "academicYear": "2025-26",
-      "applicationLink": "https://www.vidyasaarathi.co.in/Vidyasaarathi/scholarship",
-      "sourceUrls": [
-        "https://leverageedu.com/discover/indian-scholarships/sterling-and-wilson-solar-scholarship/",
-        "https://www.scholarshipsinindia.com/sterling-and-wilson-solar-scholarship-for-diploma-and-polytechnic-students.html"
-      ],
-      "verified": false,
-      "notes": "Hosted on Vidyasaarathi. Income ceiling Rs 4 lakh. Open across India to students in recognized institutions.",
-      "openToAll": true,
       "sourceFile": "phase3-wave2.json",
       "status": "check"
     },
