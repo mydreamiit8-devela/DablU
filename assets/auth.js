@@ -33,6 +33,15 @@
   const CATEGORIES = ["General", "SC", "ST", "OBC", "MBC", "EWS", "DNT"];
   const INDIAN_STATES = ["Andhra Pradesh", "Arunachal Pradesh", "Assam", "Bihar", "Chhattisgarh", "Goa", "Gujarat", "Haryana", "Himachal Pradesh", "Jharkhand", "Karnataka", "Kerala", "Madhya Pradesh", "Maharashtra", "Manipur", "Meghalaya", "Mizoram", "Nagaland", "Odisha", "Punjab", "Rajasthan", "Sikkim", "Tamil Nadu", "Telangana", "Tripura", "Uttar Pradesh", "Uttarakhand", "West Bengal", "Andaman & Nicobar Islands", "Chandigarh", "Dadra & Nagar Haveli and Daman & Diu", "Delhi", "Jammu & Kashmir", "Ladakh", "Lakshadweep", "Puducherry"];
   const optionsHtml = (arr, sel) => arr.map((x) => `<option value="${esc(x)}"${x === sel ? " selected" : ""}>${esc(x)}</option>`).join("");
+  // like optionsHtml but pre-selects the student's actual value (case-insensitive); if the
+  // stored value isn't in the list, it's kept as an extra selected option so it still shows.
+  const selOptions = (arr, sel) => {
+    const n = (s) => String(s == null ? "" : s).trim().toLowerCase();
+    const has = sel && arr.some((x) => n(x) === n(sel));
+    let out = arr.map((x) => `<option value="${esc(x)}"${n(x) === n(sel) ? " selected" : ""}>${esc(x)}</option>`).join("");
+    if (sel && !has) out = `<option value="${esc(sel)}" selected>${esc(sel)}</option>` + out;
+    return out;
+  };
   const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const $ = (id) => document.getElementById(id);
   const norm = (v) => v.trim().toLowerCase();
@@ -74,12 +83,121 @@
     open(shell("⚙ Settings", `
       <p class="auth-sub">Manage your account.</p>
       <div class="set-menu">
-        <button class="apply" id="set-edit" data-label="Edit profile">✏️ Edit profile</button>
+        <button class="apply" id="set-view" data-label="View profile">👤 View profile</button>
         <button class="details" id="set-logout" data-label="Log out">↩ Log out</button>
       </div>`));
     $("auth-x").onclick = close;
-    $("set-edit").onclick = () => showEditProfile();
+    $("set-view").onclick = () => showViewProfile();
     $("set-logout").onclick = () => { Session.clear(); close(); renderAuthArea(); applyGate(); };
+  }
+
+  // ---------------- view profile (read-only) → edit ----------------
+  function showViewProfile() {
+    const u = Session.current(); if (!u) return showLogin();
+    open(shell("👤 View profile", `
+      <p class="auth-sub">For your security, please confirm your password to view your details.</p>
+      <form id="vp-auth" class="auth-form" autocomplete="off">
+        <label>Current password<input id="vp-pw" type="password" required placeholder="Your password" /></label>
+        <div class="auth-err" id="vp-err"></div>
+        <button class="apply auth-submit" type="submit" data-label="View profile">View profile</button>
+      </form>`));
+    $("auth-x").onclick = close;
+    $("vp-auth").onsubmit = async (e) => {
+      e.preventDefault();
+      const off = offline(); if (off) return err("vp-err", off);
+      const pw = $("vp-pw").value, btn = e.submitter || $("vp-auth").querySelector("button"); busy(btn, true);
+      const { data, error } = await sb.rpc("get_profile", { p_contact: u.contact, p_password: pw });
+      busy(btn, false);
+      if (error) return err("vp-err", "Something went wrong. Please try again.");
+      if (!data.ok) return err("vp-err", data.error === "locked" ? "Too many attempts — locked for ~15 minutes." : "Incorrect password.");
+      viewProfileCard(u, pw, data.profile || {});
+    };
+  }
+
+  function viewProfileCard(u, pw, p) {
+    const row = (k, v) => `<div class="vp-row"><span class="vp-k">${k}</span><span class="vp-v">${esc(v != null && v !== "" ? v : "—")}</span></div>`;
+    open(shell("👤 My profile", `
+      <div class="vp-list">
+        ${row("Enrolment number", String(p.enrollment || u.enrollment || "").toUpperCase())}
+        ${row("Full name", p.name)}
+        ${row("Email address", p.contact || u.contact)}
+        ${row("Mobile number", p.mobile)}
+        ${row("Father's name", p.father)}
+        ${row("Mother's name", p.mother)}
+        ${row("Father's occupation", p.father_occupation)}
+        ${row("Family's yearly income (₹)", p.income != null ? Number(p.income).toLocaleString("en-IN") : "")}
+        ${row("Department", p.department)}
+        ${row("Program level", p.program)}
+        ${row("Current semester", p.semester)}
+        ${row("Home address", p.address)}
+        ${row("State", p.state)}
+        ${row("Date of birth", p.dob)}
+        ${row("Gender", p.gender)}
+        ${row("Category", p.category)}
+        ${row("Person with disability (PwD)", p.pwd ? "Yes" : "No")}
+      </div>
+      <button class="apply auth-submit" id="vp-edit" data-label="Edit profile" style="margin-top:14px">✏️ Edit profile</button>`));
+    $("auth-x").onclick = close;
+    $("vp-edit").onclick = () => profileForm(u, pw, p);
+  }
+
+  // ---------------- change email (OTP-verified, from Edit profile) ----------------
+  function showChangeEmail(u, pw) {
+    open(shell("✉️ Change email", `
+      <p class="auth-sub">Enter a new email address. We'll send a 6-digit OTP to verify it before it's saved as your login email.</p>
+      <form id="ce-form" class="auth-form" autocomplete="off">
+        <label>New email address<input id="ce-new" type="email" required placeholder="you@example.com" /></label>
+        <div class="auth-err" id="ce-err"></div>
+        <button class="apply auth-submit" type="submit" data-label="Send OTP">Send OTP to new email</button>
+      </form>`));
+    $("auth-x").onclick = close;
+    $("ce-form").onsubmit = async (e) => {
+      e.preventDefault();
+      const off = offline(); if (off) return err("ce-err", off);
+      const ne = $("ce-new").value.trim();
+      if (!isEmail(ne)) return err("ce-err", "Please enter a valid email address.");
+      const btn = e.submitter || $("ce-form").querySelector("button"); busy(btn, true);
+      const { data, error } = await sb.rpc("email_change_request", { p_contact: u.contact, p_password: pw, p_new_email: ne });
+      busy(btn, false);
+      if (error) return err("ce-err", "Something went wrong. Please try again.");
+      if (!data.ok) {
+        const m = { wrong_password: "Your password is incorrect.", same_email: "That's already your email address.", email_taken: "That email is already used by another account.", bad_email: "Please enter a valid email address.", no_account: "Account not found." }[data.error] || "Couldn't send the OTP. Please try again.";
+        return err("ce-err", m);
+      }
+      changeEmailOtpStep(u, ne, data.masked, data.dev_code, pw);
+    };
+  }
+
+  function changeEmailOtpStep(u, newEmail, masked, devCode, pw) {
+    open(shell("✉️ Verify new email", `
+      <p class="auth-sub">We've sent a 6-digit code to <strong>${esc(masked)}</strong>. It expires in 10 minutes.</p>
+      ${devCode ? `<p class="auth-demo-otp">Demo mode — your code is <code>${esc(devCode)}</code></p>` : ``}
+      <form id="cv-form" class="auth-form">
+        <label>6-digit code<input id="cv-code" type="text" inputmode="numeric" maxlength="6" required /></label>
+        <div class="auth-err" id="cv-err"></div>
+        <button class="apply auth-submit" type="submit" data-label="Verify & update email">Verify &amp; update email</button>
+      </form>
+      <div class="auth-links"><a href="#" id="cv-resend">← Use a different email</a></div>`));
+    $("auth-x").onclick = close;
+    $("cv-resend").onclick = (e) => { e.preventDefault(); showChangeEmail(u, pw); };
+    $("cv-form").onsubmit = async (e) => {
+      e.preventDefault();
+      const off = offline(); if (off) return err("cv-err", off);
+      const code = $("cv-code").value.trim();
+      const btn = e.submitter || $("cv-form").querySelector("button"); busy(btn, true);
+      const { data, error } = await sb.rpc("email_change_verify", { p_contact: u.contact, p_new_email: newEmail, p_code: code });
+      busy(btn, false);
+      if (error) return err("cv-err", "Something went wrong. Please try again.");
+      if (!data.ok) {
+        const m = { bad_code: "Incorrect code.", expired: "This code expired — please start again.", too_many: "Too many attempts — please start again.", no_pending: "Please start the email change again.", email_taken: "That email was just taken by another account." }[data.error] || "Verification failed.";
+        return err("cv-err", m);
+      }
+      Session.set({ contact: data.contact, enrollment: u.enrollment });
+      open(shell("✅ Email updated", `<p class="auth-sub">Your login email is now <strong>${esc(data.contact)}</strong>. Use it to log in from next time.</p>
+        <div class="auth-links"><a href="#" id="cv-done">Done</a></div>`));
+      $("auth-x").onclick = close;
+      $("cv-done").onclick = (ev) => { ev.preventDefault(); close(); renderAuthArea(); };
+    };
   }
 
   // ---------------- suggest a scholarship we may have missed ----------------
@@ -178,11 +296,11 @@
         <label class="tk-other" style="display:none">Gender<select id="rg-gender"><option value="" disabled selected>Select gender</option>${optionsHtml(GENDERS)}</select></label>
         <label class="tk-other" style="display:none">Category<select id="rg-cat"><option value="" disabled selected>Select category</option>${optionsHtml(CATEGORIES)}</select></label>
         <label class="tk-pwd" style="display:none">Are you a person with disability (PwD)?<select id="rg-pwd"><option value="" disabled selected>Select an option</option><option value="yes">Yes</option><option value="no">No</option></select></label>
-        <label>Email address<input id="rg-email" type="email" required placeholder="you@example.com — for OTP verification" /></label>
         <label>Mobile number<input id="rg-mobile" type="tel" inputmode="numeric" required placeholder="10-digit mobile number (for our records)" autocomplete="tel" /></label>
         <label>New password<input id="rg-pw" type="password" required placeholder="At least 6 characters" /></label>
         <label>Confirm password<input id="rg-pw2" type="password" required placeholder="Re-enter password" /></label>
         <label class="auth-consent"><input id="rg-consent" type="checkbox" /> <span>I agree to share these details with CURAJ for scholarship-portal access.</span></label>
+        <p class="auth-note">The verification OTP will be sent to your <strong>CURAJ email address</strong> (format: <strong>&lt;your enrolment number&gt;@curaj.ac.in</strong>). Email address can later be changed through the edit profile menu.</p>
         <div class="auth-err" id="rg-err"></div>
         <button class="apply auth-submit" type="submit" data-label="Send verification code">Send verification code</button>
       </form>
@@ -219,7 +337,7 @@
       const track = $("rg-track").value, enr = $("rg-enr").value.trim(),
         mother = $("rg-mother").value.trim(), foccu = $("rg-foccu").value.trim(),
         income = $("rg-income").value.trim(), sem = $("rg-sem").value.trim(), addr = $("rg-addr").value.trim(),
-        pwd = $("rg-pwd").value, email = $("rg-email").value.trim(), mobile = $("rg-mobile").value.trim(), pw = $("rg-pw").value, pw2 = $("rg-pw2").value,
+        pwd = $("rg-pwd").value, email = "", mobile = $("rg-mobile").value.trim(), pw = $("rg-pw").value, pw2 = $("rg-pw2").value,
         name = $("rg-name").value.trim(), father = $("rg-father").value.trim(), dept = $("rg-dept").value,
         prog = $("rg-prog").value.trim(), state = $("rg-state").value, dob = $("rg-dob").value,
         gender = $("rg-gender").value, cat = $("rg-cat").value;
@@ -242,7 +360,6 @@
       if (!sem) return err("rg-err", "Please enter your current semester.");
       if (addr.length < 5) return err("rg-err", "Please enter your home address.");
       if ((track === "ug" || track === "pg" || other) && !pwd) return err("rg-err", "Please answer the disability (PwD) question.");
-      if (!isEmail(email)) return err("rg-err", "Enter a valid email address for OTP verification.");
       { const md = mobile.replace(/\D/g, ""); if (md.length < 10 || md.length > 13) return err("rg-err", "Please enter a valid mobile number."); }
       if (pw.length < 6) return err("rg-err", "Password must be at least 6 characters.");
       if (pw !== pw2) return err("rg-err", "Passwords do not match.");
@@ -265,6 +382,7 @@
         }[data.error] || "Could not start registration. Please try again.";
         return err("rg-err", m);
       }
+      payload.p_email = data.email || payload.p_email;   // server-derived <enrolment>@curaj.ac.in
       regOtpStep(payload, data.masked, data.dev_code);
     };
   }
@@ -456,22 +574,23 @@
   function profileForm(u, pw, p) {
     open(shell("Edit profile", `
       <form id="ep-form" class="auth-form">
-        <label>Email address (cannot be changed)<input type="email" value="${esc(p.contact || u.contact || "")}" disabled /></label>
+        <label>Email address<input type="email" value="${esc(p.contact || u.contact || "")}" disabled /></label>
+        <div class="auth-links" style="margin:-6px 0 10px;text-align:left"><a href="#" id="ep-chemail">✉️ Change email (verify via OTP) →</a></div>
         <label>Mobile number<input id="ep-mobile" type="tel" inputmode="numeric" required value="${esc(p.mobile || "")}" placeholder="10-digit mobile number" autocomplete="tel" /></label>
         <label>Full name<input id="ep-name" type="text" required value="${esc(p.name || "")}" /></label>
         <label>Father's name<input id="ep-father" type="text" required value="${esc(p.father || "")}" /></label>
         <label>Father's occupation<input id="ep-foccu" type="text" required value="${esc(p.father_occupation || "")}" placeholder="e.g. Farmer, Teacher, Business" /></label>
         <label>Mother's name<input id="ep-mother" type="text" required value="${esc(p.mother || "")}" /></label>
         <label>Family's yearly income (₹)<input id="ep-income" type="number" min="0" step="1000" required value="${esc(p.income != null ? p.income : "")}" /></label>
-        <label>Department<select id="ep-dept" required><option value="" disabled${p.department ? "" : " selected"}>Select your department</option>${optionsHtml(DEPARTMENTS, p.department)}</select></label>
+        <label>Department<select id="ep-dept" required><option value="" disabled${p.department ? "" : " selected"}>Select your department</option>${selOptions(DEPARTMENTS, p.department)}</select></label>
         <label>Enrolment number<input id="ep-enr" type="text" required value="${esc(p.enrollment || u.enrollment || "")}" autocomplete="off" /></label>
         <label>Program level<input id="ep-prog" type="text" required value="${esc(p.program || "")}" placeholder="e.g. UG, PG, PhD" /></label>
         <label>Current semester<input id="ep-sem" type="text" required value="${esc(p.semester || "")}" placeholder="e.g. 3" /></label>
         <label>Home address<textarea id="ep-addr" rows="2" required>${esc(p.address || "")}</textarea></label>
-        <label>State<select id="ep-state" required><option value="" disabled${p.state ? "" : " selected"}>Select your state</option>${optionsHtml(INDIAN_STATES, p.state)}</select></label>
+        <label>State<select id="ep-state" required><option value="" disabled${p.state ? "" : " selected"}>Select your state</option>${selOptions(INDIAN_STATES, p.state)}</select></label>
         <label>Date of birth<input id="ep-dob" type="date" required value="${esc(p.dob || "")}" /></label>
-        <label>Gender<select id="ep-gender" required><option value="" disabled${p.gender ? "" : " selected"}>Select gender</option>${optionsHtml(GENDERS, p.gender)}</select></label>
-        <label>Category<select id="ep-cat" required><option value="" disabled${p.category ? "" : " selected"}>Select category</option>${optionsHtml(CATEGORIES, p.category)}</select></label>
+        <label>Gender<select id="ep-gender" required><option value="" disabled${p.gender ? "" : " selected"}>Select gender</option>${selOptions(GENDERS, p.gender)}</select></label>
+        <label>Category<select id="ep-cat" required><option value="" disabled${p.category ? "" : " selected"}>Select category</option>${selOptions(CATEGORIES, p.category)}</select></label>
         <label>Are you a person with disability (PwD)?<select id="ep-pwd" required><option value="yes"${p.pwd ? " selected" : ""}>Yes</option><option value="no"${p.pwd ? "" : " selected"}>No</option></select></label>
         <div class="auth-err" id="ep2-err"></div>
         <button class="apply auth-submit" type="submit" data-label="Save changes">Save changes</button>
@@ -480,6 +599,7 @@
     $("auth-x").onclick = close;
     try { const d = $("ep-dob"); d.max = new Date().toISOString().slice(0, 10); d.min = "1950-01-01"; } catch (e) {}
     $("ep-chpw").onclick = (e) => { e.preventDefault(); showChangePassword(); };
+    $("ep-chemail").onclick = (e) => { e.preventDefault(); showChangeEmail(u, pw); };
     $("ep-form").onsubmit = async (e) => {
       e.preventDefault();
       const off = offline(); if (off) return err("ep2-err", off);

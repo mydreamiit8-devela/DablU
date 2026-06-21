@@ -26,6 +26,43 @@
   $("csv").addEventListener("click", exportCSV);
   $("appscsv").addEventListener("click", exportAppsCSV);
   $("suggcsv").addEventListener("click", exportSuggestions);
+  $("delsel").addEventListener("click", () => confirmDelete(selectedEnrollments()));
+
+  function selectedEnrollments() {
+    return Array.from(document.querySelectorAll("#roster .rsChk:checked")).map((c) => c.dataset.enr);
+  }
+  function updateDelBtn() {
+    const n = selectedEnrollments().length, b = $("delsel");
+    b.style.display = n ? "inline-block" : "none";
+    b.textContent = `🗑 Delete selected (${n})`;
+  }
+  // soft-delete (single or batch). Re-prompts for the admin password.
+  function confirmDelete(enrollments) {
+    if (!enrollments || !enrollments.length) return;
+    const back = $("hist-back"), box = $("hist");
+    const many = enrollments.length > 1;
+    box.innerHTML = `<button class="histx" id="histx">×</button>
+      <h3>Delete ${enrollments.length} student${many ? "s" : ""}?</h3>
+      <input id="delpw" type="password" placeholder="Admin password" autocomplete="current-password" style="width:100%;margin-top:10px" />
+      <div class="err" id="delerr" style="margin-top:6px"></div>
+      <button class="btn" id="delgo" style="background:#ef5350;margin-top:12px">Delete</button>`;
+    back.style.display = "flex";
+    $("histx").onclick = () => { back.style.display = "none"; };
+    $("delpw").focus();
+    $("delgo").onclick = async () => {
+      const pw = $("delpw").value;
+      if (!pw) { $("delerr").textContent = "Enter your password."; return; }
+      $("delgo").disabled = true; $("delgo").textContent = "Deleting…";
+      const { data, error } = await sb.rpc("admin_delete_students", { p_user: creds.u, p_pass: pw, p_enrollments: enrollments });
+      if (error || !data || !data.ok) {
+        $("delgo").disabled = false; $("delgo").textContent = "Delete";
+        $("delerr").textContent = (data && data.error === "bad_password") ? "Incorrect password." : (data && data.error === "forbidden") ? "Not allowed for this admin role." : "Couldn't delete. Try again.";
+        return;
+      }
+      back.style.display = "none";
+      load(creds.u, creds.p, true);   // refresh roster + stats (archived now hidden)
+    };
+  }
 
   async function login() { load($("u").value.trim(), $("p").value, false); }
 
@@ -69,13 +106,17 @@
     if (full) {
       const rows = data.students || [];
       const dash = (v) => (v == null || v === "") ? "—" : esc(v);
-      $("roster").innerHTML = "<tr><th>#</th><th>Enrolment</th><th>Name</th><th>Father</th><th>Father's occ.</th><th>Mother</th><th>Yearly income</th><th>Department</th><th>Program</th><th>Sem</th><th>Category</th><th>PwD</th><th>Gender</th><th>DOB</th><th>State</th><th>Address</th><th>Email</th><th>Mobile</th><th>Joined</th><th>Logins</th><th>Last login</th><th></th></tr>" +
-        rows.map((r, i) => `<tr><td>${i + 1}</td><td>${esc(r.enrollment)}</td><td>${dash(r.name)}</td><td>${dash(r.father)}</td><td>${dash(r.father_occupation)}</td><td>${dash(r.mother)}</td>`
+      $("roster").innerHTML = "<tr><th><input type='checkbox' id='rsAll' title='Select all'></th><th>#</th><th>Enrolment</th><th>Name</th><th>Father</th><th>Father's occ.</th><th>Mother</th><th>Yearly income</th><th>Department</th><th>Program</th><th>Sem</th><th>Category</th><th>PwD</th><th>Gender</th><th>DOB</th><th>State</th><th>Address</th><th>Email</th><th>Mobile</th><th>Joined</th><th>Logins</th><th>Last login</th><th>Actions</th></tr>" +
+        rows.map((r, i) => `<tr><td><input type="checkbox" class="rsChk" data-enr="${esc(r.enrollment)}"></td><td>${i + 1}</td><td>${esc(r.enrollment)}</td><td>${dash(r.name)}</td><td>${dash(r.father)}</td><td>${dash(r.father_occupation)}</td><td>${dash(r.mother)}</td>`
           + `<td>${r.income != null ? "₹" + esc(Number(r.income).toLocaleString("en-IN")) : "—"}</td>`
           + `<td>${dash(r.department)}</td><td>${dash(r.program)}</td><td>${dash(r.semester)}</td><td>${dash(r.category)}</td><td>${r.pwd ? "Yes" : "No"}</td><td>${dash(r.gender)}</td><td>${dash(r.dob)}</td><td>${dash(r.state)}</td><td>${dash(r.address)}</td><td>${esc(r.contact)}</td><td>${dash(r.mobile)}</td><td>${esc(fmt(r.joined))}</td>`
           + `<td style="text-align:center;font-weight:700">${r.logins || 0}</td><td>${esc(fmt(r.last_login) || "—")}</td>`
-          + `<td>${(r.logins > 0) ? `<button class="btn sm ghost histbtn" data-enr="${esc(r.enrollment)}">View</button>` : ""}</td></tr>`).join("");
+          + `<td style="white-space:nowrap">${(r.logins > 0) ? `<button class="btn sm ghost histbtn" data-enr="${esc(r.enrollment)}">View</button> ` : ""}<button class="btn sm rowdel" data-enr="${esc(r.enrollment)}" title="Delete" style="background:#ef5350;padding:6px 9px">🗑</button></td></tr>`).join("");
       $("roster").querySelectorAll(".histbtn").forEach((b) => b.addEventListener("click", () => showHistory(b.dataset.enr)));
+      $("roster").querySelectorAll(".rowdel").forEach((b) => b.addEventListener("click", () => confirmDelete([b.dataset.enr])));
+      $("roster").querySelectorAll(".rsChk").forEach((c) => c.addEventListener("change", updateDelBtn));
+      $("rsAll").addEventListener("change", (e) => { $("roster").querySelectorAll(".rsChk").forEach((c) => c.checked = e.target.checked); updateDelBtn(); });
+      updateDelBtn();
     }
     if (full) { loadApplications(); loadSuggestions(); } else { $("appsPanel").style.display = "none"; $("suggPanel").style.display = "none"; $("suggDivider").style.display = "none"; }
   }
