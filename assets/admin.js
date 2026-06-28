@@ -28,6 +28,13 @@
   $("suggcsv").addEventListener("click", exportSuggestions);
   $("delsel").addEventListener("click", () => confirmDelete(selectedEnrollments()));
 
+  // roster sort / group state (client-side; no re-fetch)
+  let rosterRows = [];
+  let rsSortKey = "enrollment", rsAsc = true, rsGroupKey = "none";
+  $("rsSort").addEventListener("change", (e) => { rsSortKey = e.target.value; renderRoster(); });
+  $("rsGroup").addEventListener("change", (e) => { rsGroupKey = e.target.value; renderRoster(); });
+  $("rsDir").addEventListener("click", () => { rsAsc = !rsAsc; $("rsDir").textContent = rsAsc ? "▲ Asc" : "▼ Desc"; renderRoster(); });
+
   function selectedEnrollments() {
     return Array.from(document.querySelectorAll("#roster .rsChk:checked")).map((c) => c.dataset.enr);
   }
@@ -104,21 +111,79 @@
     $("rosterPanel").style.display = full ? "block" : "none";
     $("csv").style.display = full ? "inline-block" : "none";
     if (full) {
-      const rows = data.students || [];
-      const dash = (v) => (v == null || v === "") ? "—" : esc(v);
-      $("roster").innerHTML = "<tr><th><input type='checkbox' id='rsAll' title='Select all'></th><th>#</th><th>Enrolment</th><th>Name</th><th>Father</th><th>Father's occ.</th><th>Mother</th><th>Yearly income</th><th>Department</th><th>Program</th><th>Sem</th><th>Category</th><th>PwD</th><th>Gender</th><th>DOB</th><th>State</th><th>Address</th><th>Email</th><th>Mobile</th><th>Joined</th><th>Logins</th><th>Last login</th><th>Actions</th></tr>" +
-        rows.map((r, i) => `<tr><td><input type="checkbox" class="rsChk" data-enr="${esc(r.enrollment)}"></td><td>${i + 1}</td><td>${esc(r.enrollment)}</td><td>${dash(r.name)}</td><td>${dash(r.father)}</td><td>${dash(r.father_occupation)}</td><td>${dash(r.mother)}</td>`
-          + `<td>${r.income != null ? "₹" + esc(Number(r.income).toLocaleString("en-IN")) : "—"}</td>`
-          + `<td>${dash(r.department)}</td><td>${dash(r.program)}</td><td>${dash(r.semester)}</td><td>${dash(r.category)}</td><td>${r.pwd ? "Yes" : "No"}</td><td>${dash(r.gender)}</td><td>${dash(r.dob)}</td><td>${dash(r.state)}</td><td>${dash(r.address)}</td><td>${esc(r.contact)}</td><td>${dash(r.mobile)}</td><td>${esc(fmt(r.joined))}</td>`
-          + `<td style="text-align:center;font-weight:700">${r.logins || 0}</td><td>${esc(fmt(r.last_login) || "—")}</td>`
-          + `<td style="white-space:nowrap">${(r.logins > 0) ? `<button class="btn sm ghost histbtn" data-enr="${esc(r.enrollment)}">View</button> ` : ""}<button class="btn sm rowdel" data-enr="${esc(r.enrollment)}" title="Delete" style="background:#ef5350;padding:6px 9px">🗑</button></td></tr>`).join("");
-      $("roster").querySelectorAll(".histbtn").forEach((b) => b.addEventListener("click", () => showHistory(b.dataset.enr)));
-      $("roster").querySelectorAll(".rowdel").forEach((b) => b.addEventListener("click", () => confirmDelete([b.dataset.enr])));
-      $("roster").querySelectorAll(".rsChk").forEach((c) => c.addEventListener("change", updateDelBtn));
-      $("rsAll").addEventListener("change", (e) => { $("roster").querySelectorAll(".rsChk").forEach((c) => c.checked = e.target.checked); updateDelBtn(); });
-      updateDelBtn();
+      rosterRows = data.students || [];
+      renderRoster();
     }
     if (full) { loadApplications(); loadSuggestions(); } else { $("appsPanel").style.display = "none"; $("suggPanel").style.display = "none"; $("suggDivider").style.display = "none"; }
+  }
+
+  // builds the roster table from rosterRows, applying the current sort + grouping (client-side)
+  function renderRoster() {
+    const tbl = $("roster");
+    if (!tbl) return;
+    const dash = (v) => (v == null || v === "") ? "—" : esc(v);
+    const COLS = 23;
+
+    const incomeBand = (v) => {
+      if (v == null || v === "") return "Income not provided";
+      v = Number(v);
+      if (v < 100000) return "Below ₹1,00,000";
+      if (v < 250000) return "₹1,00,000 – ₹2,50,000";
+      if (v < 500000) return "₹2,50,000 – ₹5,00,000";
+      if (v < 800000) return "₹5,00,000 – ₹8,00,000";
+      return "₹8,00,000 and above";
+    };
+    const INCOME_ORDER = ["Below ₹1,00,000", "₹1,00,000 – ₹2,50,000", "₹2,50,000 – ₹5,00,000", "₹5,00,000 – ₹8,00,000", "₹8,00,000 and above", "Income not provided"];
+
+    // sort
+    const sortVal = (r) => {
+      if (rsSortKey === "income") return r.income == null || r.income === "" ? -Infinity : Number(r.income);
+      if (rsSortKey === "logins") return r.logins || 0;
+      if (rsSortKey === "joined") return r.joined ? new Date(r.joined).getTime() : 0;
+      if (rsSortKey === "semester") { const n = parseInt(r.semester, 10); return isNaN(n) ? -Infinity : n; }
+      return String(r[rsSortKey] == null ? "" : r[rsSortKey]).toLowerCase();
+    };
+    const rows = rosterRows.slice().sort((a, b) => {
+      const x = sortVal(a), y = sortVal(b), c = x < y ? -1 : x > y ? 1 : 0;
+      return rsAsc ? c : -c;
+    });
+
+    let idx = 0;
+    const rowHtml = (r) => { idx++; return `<tr><td><input type="checkbox" class="rsChk" data-enr="${esc(r.enrollment)}"></td><td>${idx}</td><td>${esc(r.enrollment)}</td><td>${dash(r.name)}</td><td>${dash(r.father)}</td><td>${dash(r.father_occupation)}</td><td>${dash(r.mother)}</td>`
+      + `<td>${r.income != null && r.income !== "" ? "₹" + esc(Number(r.income).toLocaleString("en-IN")) : "—"}</td>`
+      + `<td>${dash(r.department)}</td><td>${dash(r.program)}</td><td>${dash(r.semester)}</td><td>${dash(r.category)}</td><td>${r.pwd ? "Yes" : "No"}</td><td>${dash(r.gender)}</td><td>${dash(r.dob)}</td><td>${dash(r.state)}</td><td>${dash(r.address)}</td><td>${esc(r.contact)}</td><td>${dash(r.mobile)}</td><td>${esc(fmt(r.joined))}</td>`
+      + `<td style="text-align:center;font-weight:700">${r.logins || 0}</td><td>${esc(fmt(r.last_login) || "—")}</td>`
+      + `<td style="white-space:nowrap">${(r.logins > 0) ? `<button class="btn sm ghost histbtn" data-enr="${esc(r.enrollment)}">View</button> ` : ""}<button class="btn sm rowdel" data-enr="${esc(r.enrollment)}" title="Delete" style="background:#ef5350;padding:6px 9px">🗑</button></td></tr>`; };
+
+    const header = "<tr><th><input type='checkbox' id='rsAll' title='Select all'></th><th>#</th><th>Enrolment</th><th>Name</th><th>Father</th><th>Father's occ.</th><th>Mother</th><th>Yearly income</th><th>Department</th><th>Program</th><th>Sem</th><th>Category</th><th>PwD</th><th>Gender</th><th>DOB</th><th>State</th><th>Address</th><th>Email</th><th>Mobile</th><th>Joined</th><th>Logins</th><th>Last login</th><th>Actions</th></tr>";
+
+    let body;
+    if (rsGroupKey === "none") {
+      body = rows.map(rowHtml).join("");
+    } else {
+      const groupVal = (r) => {
+        if (rsGroupKey === "income") return incomeBand(r.income);
+        if (rsGroupKey === "pwd") return r.pwd ? "PwD: Yes" : "PwD: No";
+        const v = r[rsGroupKey];
+        return (v == null || v === "") ? "— (not given)" : String(v);
+      };
+      const groups = {};
+      rows.forEach((r) => { const k = groupVal(r); (groups[k] = groups[k] || []).push(r); });
+      let keys = Object.keys(groups);
+      if (rsGroupKey === "income") keys.sort((a, b) => INCOME_ORDER.indexOf(a) - INCOME_ORDER.indexOf(b));
+      else keys.sort((a, b) => a.localeCompare(b));
+      body = keys.map((k) => {
+        const grp = groups[k];
+        return `<tr class="grp"><td colspan="${COLS}">${esc(k)} &nbsp;·&nbsp; ${grp.length} student${grp.length === 1 ? "" : "s"}</td></tr>` + grp.map(rowHtml).join("");
+      }).join("");
+    }
+
+    tbl.innerHTML = header + body;
+    tbl.querySelectorAll(".histbtn").forEach((b) => b.addEventListener("click", () => showHistory(b.dataset.enr)));
+    tbl.querySelectorAll(".rowdel").forEach((b) => b.addEventListener("click", () => confirmDelete([b.dataset.enr])));
+    tbl.querySelectorAll(".rsChk").forEach((c) => c.addEventListener("change", updateDelBtn));
+    $("rsAll").addEventListener("change", (e) => { tbl.querySelectorAll(".rsChk").forEach((c) => c.checked = e.target.checked); updateDelBtn(); });
+    updateDelBtn();
   }
 
   async function loadSuggestions() {

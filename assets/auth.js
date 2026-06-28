@@ -228,6 +228,22 @@
     };
   }
 
+  // ---------------- help / contact ----------------
+  const SUPPORT_EMAIL = "curajsupport@gmail.com";
+  // small contact popup; `back` is an optional fn to return to the previous screen
+  function showHelp(back) {
+    open(shell("Need help?", `
+      <p class="auth-sub">Having trouble registering or signing in? Reach out to us and we'll help you out.</p>
+      <div class="help-contact">
+        <span class="help-label">📧 Email us at</span>
+        <a class="help-email" href="mailto:${SUPPORT_EMAIL}">${SUPPORT_EMAIL}</a>
+      </div>
+      <a class="apply auth-submit" href="mailto:${SUPPORT_EMAIL}" style="margin-top:14px;text-align:center;text-decoration:none;display:block">✉️ Send us an email</a>
+      ${back ? '<div class="auth-links"><a href="#" id="help-back">← Back</a></div>' : ""}`));
+    $("auth-x").onclick = close;
+    if (back) $("help-back").onclick = (e) => { e.preventDefault(); back(); };
+  }
+
   // ---------------- login ----------------
   function showLogin() {
     open(shell("Welcome back", `
@@ -304,9 +320,11 @@
         <div class="auth-err" id="rg-err"></div>
         <button class="apply auth-submit" type="submit" data-label="Send verification code">Send verification code</button>
       </form>
+      <button type="button" class="btn ghost auth-help-btn" id="reg-help">❓ Need help?</button>
       <div class="auth-links"><span>Already registered? <a href="#" id="to-login">Log in</a></span></div>`));
     $("auth-x").onclick = close;
     $("to-login").onclick = (e) => { e.preventDefault(); showLogin(); };
+    $("reg-help").onclick = (e) => { e.preventDefault(); showHelp(showRegister); };
     // UG/PG → records provide everything except PwD; PhD → records provide everything except mother's name;
     // Other → not in records, so the student fills the full form.
     const applyTrack = () => {
