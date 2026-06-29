@@ -3,7 +3,7 @@
   "title": "Government Scholarships — India",
   "scope": "All Central + State government scholarships (Phase 1+2). Private to follow.",
   "generated": "2026-06-14",
-  "count": 488,
+  "count": 502,
   "disclaimer": "Deadlines and exact amounts change yearly. Always confirm on the official application portal before applying."
  },
  "scholarships": [
@@ -17203,6 +17203,476 @@
    "status": "check",
    "openToAll": true,
    "estPeriod": "Annual; offline via the e-District Portal / WCD office."
+  },
+  {
+   "id": "eklavya-scholarship-maharashtra",
+   "name": "Eklavya Scholarship, Maharashtra",
+   "provider": "Directorate of Higher Education, Government of Maharashtra",
+   "govLevel": "state",
+   "categories": [
+    "All"
+   ],
+   "states": [
+    "Maharashtra"
+   ],
+   "studyLevels": [
+    "PG"
+   ],
+   "eligibility": "Resident of Maharashtra admitted to postgraduate study who obtained 60% in Arts/Commerce/Law graduation or 70% in Science graduation; parental annual income up to Rs 75,000; not employed full-time or part-time. Selected purely on merit.",
+   "incomeLimitINR": 75000,
+   "amount": "One-time financial assistance of Rs 5,000 for all sanctioned (merit-selected) students.",
+   "gender": "All",
+   "lastDate": null,
+   "applicationWindow": "Annual; applied online via the MahaDBT portal.",
+   "academicYear": "2025-26",
+   "applicationLink": "https://mahadbt.maharashtra.gov.in/",
+   "sourceUrls": [
+    "https://mahadbt.maharashtra.gov.in/SchemeData/SchemeData?str=E9DDFA703C38E51AB0BE07C3EC756406"
+   ],
+   "verified": true,
+   "notes": "Merit scholarship for PG students (open to all communities, income-limited); distinct from the Rajarshi Shahu and post-matric schemes.",
+   "sourceFile": "phase4-maharashtra.json",
+   "status": "check",
+   "openToAll": true,
+   "estPeriod": "Annual; applied online via the MahaDBT portal."
+  },
+  {
+   "id": "chhatrapati-shahu-maharaj-national-research-fellowship-csmnr",
+   "name": "Chhatrapati Shahu Maharaj National Research Fellowship (CSMNRF) – SARATHI",
+   "provider": "Chhatrapati Shahu Maharaj Research, Training & Human Development Institute (SARATHI), Government of Maharashtra",
+   "govLevel": "state",
+   "categories": [
+    "EWS"
+   ],
+   "states": [
+    "Maharashtra"
+   ],
+   "studyLevels": [
+    "PhD/Research"
+   ],
+   "eligibility": "Domicile of Maharashtra from the Maratha / Kunbi / Maratha-Kunbi / Kunbi-Maratha target groups (non-creamy layer, family income up to Rs 8 lakh/year) with confirmed registration for a full-time PhD. 50% of fellowships reserved for women, 5% for persons with disability from the target group.",
+   "incomeLimitINR": 800000,
+   "amount": "PhD fellowship: Rs 37,000/month (Stage 1) and Rs 42,000/month (Stage 2), plus 20% HRA and annual contingency (Rs 20,500 / Rs 25,000).",
+   "gender": "All",
+   "lastDate": null,
+   "applicationWindow": "Annual CSMNRF notification on the SARATHI portal.",
+   "academicYear": "2025-26",
+   "applicationLink": "https://sarthi.maharashtra.gov.in/",
+   "sourceUrls": [
+    "https://sarthi.maharashtra.gov.in/en/beneficiary-list/csmnrf2"
+   ],
+   "verified": true,
+   "notes": "PhD research fellowship for Maratha/Kunbi (SEBC) scholars of Maharashtra via the SARATHI institute. Caste/EWS certificate compulsory.",
+   "sourceFile": "phase4-maharashtra.json",
+   "status": "check",
+   "openToAll": false,
+   "estPeriod": "Annual CSMNRF notification on the SARATHI portal."
+  },
+  {
+   "id": "mahatma-jyotiba-phule-research-fellowship-mjprf-mahajyoti",
+   "name": "Mahatma Jyotiba Phule Research Fellowship (MJPRF) – MAHAJYOTI",
+   "provider": "Mahatma Jyotiba Phule Research & Training Institute (MAHAJYOTI), Government of Maharashtra",
+   "govLevel": "state",
+   "categories": [
+    "OBC"
+   ],
+   "states": [
+    "Maharashtra"
+   ],
+   "studyLevels": [
+    "PhD/Research"
+   ],
+   "eligibility": "Non-creamy-layer candidates of Maharashtra belonging to OBC, VJ-NT or SBC who have passed post-graduation and are pursuing a full-time PhD WITHOUT a UGC-NET / UGC-CSIR NET JRF. Tenure up to 5 years.",
+   "incomeLimitINR": 800000,
+   "amount": "Monthly PhD fellowship (JRF/SRF on UGC-equivalent rates) plus HRA and contingency, for up to 5 years.",
+   "gender": "All",
+   "lastDate": null,
+   "applicationWindow": "Annual MJPRF notification on the MAHAJYOTI portal.",
+   "academicYear": "2025-26",
+   "applicationLink": "https://mahajyoti.org.in/",
+   "sourceUrls": [
+    "https://mahajyoti.org.in/"
+   ],
+   "verified": true,
+   "notes": "PhD research fellowship for OBC/VJNT/SBC scholars of Maharashtra via the MAHAJYOTI institute (which also runs free MPSC/UPSC/JEE/NEET coaching).",
+   "sourceFile": "phase4-maharashtra.json",
+   "status": "check",
+   "openToAll": false,
+   "estPeriod": "Annual MJPRF notification on the MAHAJYOTI portal."
+  },
+  {
+   "id": "dr-babasaheb-ambedkar-national-research-fellowship-banrf-bar",
+   "name": "Dr. Babasaheb Ambedkar National Research Fellowship (BANRF) – BARTI",
+   "provider": "Dr. Babasaheb Ambedkar Research & Training Institute (BARTI), Government of Maharashtra",
+   "govLevel": "state",
+   "categories": [
+    "SC"
+   ],
+   "states": [
+    "Maharashtra"
+   ],
+   "studyLevels": [
+    "PhD/Research"
+   ],
+   "eligibility": "Scheduled Caste candidates domiciled in Maharashtra pursuing a regular, full-time PhD in any subject at an Indian university/institution/college. Junior fellowship for years 1-2 (BANJRF), senior for the remaining period (BANSRF); total tenure up to 5 years.",
+   "incomeLimitINR": null,
+   "amount": "Around Rs 31,000/month (junior) rising for the senior period, plus HRA and contingency on UGC-equivalent rates, for up to 5 years.",
+   "gender": "All",
+   "lastDate": null,
+   "applicationWindow": "Annual BANRF notification on the BARTI portal.",
+   "academicYear": "2025-26",
+   "applicationLink": "https://www.barti.in/",
+   "sourceUrls": [
+    "https://www.barti.in/department/fellowship"
+   ],
+   "verified": true,
+   "notes": "PhD research fellowship for SC scholars of Maharashtra via the BARTI institute (launched 2013).",
+   "sourceFile": "phase4-maharashtra.json",
+   "status": "check",
+   "openToAll": false,
+   "estPeriod": "Annual BANRF notification on the BARTI portal."
+  },
+  {
+   "id": "tribal-development-department-foreign-scholarship-for-st-stu",
+   "name": "Tribal Development Department Foreign Scholarship (for ST students), Maharashtra",
+   "provider": "Tribal Development Department, Government of Maharashtra",
+   "govLevel": "state",
+   "categories": [
+    "ST"
+   ],
+   "states": [
+    "Maharashtra"
+   ],
+   "studyLevels": [
+    "PG",
+    "PhD/Research"
+   ],
+   "eligibility": "Scheduled Tribe students of Maharashtra admitted to PG / doctoral programmes at reputed foreign universities, subject to the scheme's merit, age and income norms. Limited number of seats per year.",
+   "incomeLimitINR": null,
+   "amount": "Covers tuition fees, accommodation/living allowance and travel for overseas study (as per scheme norms).",
+   "gender": "All",
+   "lastDate": null,
+   "applicationWindow": "Annual notification via the state Foreign Scholarship portal / Tribal Development Department.",
+   "academicYear": "2025-26",
+   "applicationLink": "https://fs.maharashtra.gov.in/",
+   "sourceUrls": [
+    "https://fs.maharashtra.gov.in/",
+    "https://foreign.ssdit.in/"
+   ],
+   "verified": true,
+   "notes": "The ST overseas scheme - complements the already-listed SC (Rajarshi Shahu) and OBC/VJNT/SBC foreign scholarships. Confirm exact figures on the portal.",
+   "sourceFile": "phase4-maharashtra.json",
+   "status": "check",
+   "openToAll": false,
+   "estPeriod": "Annual notification via the state Foreign Scholarship portal / Tribal Development Department."
+  },
+  {
+   "id": "suvarna-mahotsavi-adivasi-pre-matric-scholarship-for-st-stud",
+   "name": "Suvarna Mahotsavi Adivasi Pre-Matric Scholarship (for ST students), Maharashtra",
+   "provider": "Tribal Development Department, Government of Maharashtra",
+   "govLevel": "state",
+   "categories": [
+    "ST"
+   ],
+   "states": [
+    "Maharashtra"
+   ],
+   "studyLevels": [
+    "School"
+   ],
+   "eligibility": "Scheduled Tribe students of Maharashtra studying at the pre-matric (school) level, as per the Tribal Development Department norms.",
+   "incomeLimitINR": null,
+   "amount": "Pre-matric scholarship of roughly Rs 1,000-2,000 (rate varies by class), paid via DBT.",
+   "gender": "All",
+   "lastDate": null,
+   "applicationWindow": "Annual; applied online via the MahaDBT portal.",
+   "academicYear": "2025-26",
+   "applicationLink": "https://mahadbt.maharashtra.gov.in/",
+   "sourceUrls": [
+    "https://mahadbt.maharashtra.gov.in/",
+    "https://trti.maharashtra.gov.in/"
+   ],
+   "verified": true,
+   "notes": "Tribal Development pre-matric school scheme; distinct from the post-matric ST freeship/scholarship already represented.",
+   "sourceFile": "phase4-maharashtra.json",
+   "status": "check",
+   "openToAll": false,
+   "estPeriod": "Annual; applied online via the MahaDBT portal."
+  },
+  {
+   "id": "free-higher-education-for-girls-100-tuition-exam-fee-waiver",
+   "name": "Free Higher Education for Girls (100% Tuition & Exam Fee Waiver), Maharashtra",
+   "provider": "Higher & Technical / Medical / Agriculture Education Departments, Government of Maharashtra",
+   "govLevel": "state",
+   "categories": [
+    "EWS",
+    "OBC"
+   ],
+   "states": [
+    "Maharashtra"
+   ],
+   "studyLevels": [
+    "UG",
+    "PG",
+    "Diploma"
+   ],
+   "eligibility": "Girl students from EWS / SEBC / OBC families with annual family income up to Rs 8 lakh, admitted through the Centralised Admission Process (CAP) to recognised professional courses in government, aided, semi-aided and non-aided colleges, polytechnics and universities (engineering, medical, pharmacy, agriculture, animal husbandry, etc.). New and continuing students both eligible. Management / institutional-quota seats and private self-funded universities are excluded.",
+   "incomeLimitINR": 800000,
+   "amount": "100% waiver of tuition fee and exam fee for eligible girl students (GR dated 8 July 2024; ~Rs 906 crore scheme covering ~800 courses).",
+   "gender": "Female",
+   "lastDate": null,
+   "applicationWindow": "From academic year 2024-25 onwards; applied online via the MahaDBT portal.",
+   "academicYear": "2025-26",
+   "applicationLink": "https://mahadbt.maharashtra.gov.in/",
+   "sourceUrls": [
+    "https://dte.maharashtra.gov.in/wp-content/uploads/2024/08/Tutionfeewaiver_GirlStudents.pdf",
+    "https://www.business-standard.com/education/news/maha-announces-free-higher-education-for-girls-from-ews-sebc-obc-groups-124070801195_1.html"
+   ],
+   "verified": true,
+   "notes": "Major 2024 scheme: free professional/higher education for EWS/SEBC/OBC girls (income up to Rs 8 lakh). Distinct from the Rajarshi Shahu EBC tuition scheme - this is the 100% girls-specific waiver.",
+   "sourceFile": "phase4-maharashtra.json",
+   "status": "check",
+   "openToAll": false,
+   "estPeriod": "From academic year 2024-25 onwards; applied online via the MahaDBT portal."
+  },
+  {
+   "id": "lek-ladki-yojana-girl-child-incentive-maharashtra",
+   "name": "Lek Ladki Yojana (Girl Child Incentive), Maharashtra",
+   "provider": "Women & Child Development Department, Government of Maharashtra",
+   "govLevel": "state",
+   "categories": [
+    "All"
+   ],
+   "states": [
+    "Maharashtra"
+   ],
+   "studyLevels": [
+    "School"
+   ],
+   "eligibility": "Girls born on or after 1 April 2023 in families holding a yellow or saffron ration card with annual family income up to Rs 1,00,000; permanent residents of Maharashtra; benefit for one or two daughters in the family.",
+   "incomeLimitINR": 100000,
+   "amount": "Rs 1,01,000 in five phases: Rs 5,000 at birth, Rs 6,000 (Class 1), Rs 7,000 (Class 6), Rs 8,000 (Class 11) and Rs 75,000 at age 18, via DBT.",
+   "gender": "Female",
+   "lastDate": null,
+   "applicationWindow": "Offline via Anganwadi Centres and Aaple Sarkar Seva Kendras (online portal under development).",
+   "academicYear": "2025-26",
+   "applicationLink": "https://www.maharashtra.gov.in/",
+   "sourceUrls": [
+    "https://en.vikaspedia.in/viewcontent/schemesall/state-specific-schemes/welfare-schemes-of-maharashtra/lek-ladki-scheme",
+    "https://womenchild.maharashtra.gov.in/"
+   ],
+   "verified": true,
+   "notes": "Girl-child scheme (launched Oct 2023) with education-linked milestone payouts; the Class 11 and age-18 installments support continued/higher education.",
+   "sourceFile": "phase4-maharashtra.json",
+   "status": "check",
+   "openToAll": true,
+   "estPeriod": "Offline via Anganwadi Centres and Aaple Sarkar Seva Kendras (online portal under development)."
+  },
+  {
+   "id": "savitribai-phule-scholarship-for-vjnt-sbc-girls-classes-5-10",
+   "name": "Savitribai Phule Scholarship for VJNT & SBC Girls (Classes 5-10), Maharashtra",
+   "provider": "Social Justice / VJNT, OBC, SBC Welfare Department, Government of Maharashtra",
+   "govLevel": "state",
+   "categories": [
+    "OBC"
+   ],
+   "states": [
+    "Maharashtra"
+   ],
+   "studyLevels": [
+    "School"
+   ],
+   "eligibility": "Girl students of Vimukta Jati & Nomadic Tribes (VJNT) and Special Backward Classes (SBC) studying in Classes 5 to 10 in a recognised school in Maharashtra. No income or marks limit.",
+   "incomeLimitINR": null,
+   "amount": "Rs 60 per month (Classes 5-7) and Rs 100 per month (Classes 8-10), for 10 months a year, via DBT.",
+   "gender": "Female",
+   "lastDate": null,
+   "applicationWindow": "Annual; applied online via the MahaDBT portal.",
+   "academicYear": "2025-26",
+   "applicationLink": "https://mahadbt.maharashtra.gov.in/",
+   "sourceUrls": [
+    "https://www.myscheme.gov.in/schemes/sps",
+    "https://obcbahujankalyan.maharashtra.gov.in/en/savitribai-phule-scholarship-standard-vjnt-and-sbc-girl-students-studying-v-vii-standard"
+   ],
+   "verified": true,
+   "notes": "Anti-dropout girls' school scholarship for VJNT/SBC (since 2003-04); no income/merit bar.",
+   "sourceFile": "phase4-maharashtra.json",
+   "status": "check",
+   "openToAll": false,
+   "estPeriod": "Annual; applied online via the MahaDBT portal."
+  },
+  {
+   "id": "bharatratna-dr-babasaheb-ambedkar-swadhar-yojana-sc-neo-budd",
+   "name": "Bharatratna Dr. Babasaheb Ambedkar Swadhar Yojana (SC/Neo-Buddhist), Maharashtra",
+   "provider": "Social Justice & Special Assistance Department, Government of Maharashtra",
+   "govLevel": "state",
+   "categories": [
+    "SC"
+   ],
+   "states": [
+    "Maharashtra"
+   ],
+   "studyLevels": [
+    "UG",
+    "PG",
+    "Diploma"
+   ],
+   "eligibility": "Scheduled Caste and Neo-Buddhist students of Maharashtra (post-matric, Class 11 onwards / professional courses) who are eligible for a government hostel but could not get a seat; minimum ~60% (relaxed for SC/Divyang) and prescribed income norms. Paid in lieu of hostel for boarding, lodging and other expenses.",
+   "incomeLimitINR": 250000,
+   "amount": "Annual amount by place of study: Rs 60,000 (Mumbai/Pune/Nagpur/Thane/Pimpri-Chinchwad/Navi Mumbai); Rs 51,000 (other divisional cities); Rs 43,000 (other districts); Rs 38,000 (taluka level). Plus a lump sum for study material (Rs 5,000 medical/engineering, Rs 2,000 other).",
+   "gender": "All",
+   "lastDate": null,
+   "applicationWindow": "Annual; applied online via the MahaDBT portal.",
+   "academicYear": "2025-26",
+   "applicationLink": "https://mahadbt.maharashtra.gov.in/",
+   "sourceUrls": [
+    "https://sjsa.maharashtra.gov.in/en/scheme/bharatratna-dr-babasaheb-ambedkar-swadhar-yojana/"
+   ],
+   "verified": true,
+   "notes": "Hostel-substitute maintenance scheme for SC/Neo-Buddhist students; distinct from the post-matric scholarship/freeship bundle.",
+   "sourceFile": "phase4-maharashtra.json",
+   "status": "check",
+   "openToAll": false,
+   "estPeriod": "Annual; applied online via the MahaDBT portal."
+  },
+  {
+   "id": "pandit-dindayal-upadhyay-swayam-yojana-st-maharashtra",
+   "name": "Pandit Dindayal Upadhyay Swayam Yojana (ST), Maharashtra",
+   "provider": "Tribal Development Department, Government of Maharashtra",
+   "govLevel": "state",
+   "categories": [
+    "ST"
+   ],
+   "states": [
+    "Maharashtra"
+   ],
+   "studyLevels": [
+    "UG",
+    "PG",
+    "Diploma"
+   ],
+   "eligibility": "Scheduled Tribe students of Maharashtra pursuing post-matric / higher education who could not get a seat in a government tribal hostel; subject to scheme distance and income norms. Paid in lieu of hostel for food and accommodation.",
+   "incomeLimitINR": null,
+   "amount": "Annual amount by place of study: Rs 60,000 (Mumbai region, Pune, Pimpri-Chinchwad, Nagpur); Rs 51,000 (revenue divisional cities / municipal corporations); lower tiers for other areas.",
+   "gender": "All",
+   "lastDate": null,
+   "applicationWindow": "Annual; applied online via the Swayam / MahaOnline tribal portal.",
+   "academicYear": "2025-26",
+   "applicationLink": "https://swayam.mahaonline.gov.in/",
+   "sourceUrls": [
+    "https://swayam.mahaonline.gov.in/SwayamRegistration/SwayamRegistration"
+   ],
+   "verified": true,
+   "notes": "Tribal hostel-substitute maintenance scheme (since 2016-17); ST counterpart of the SC Swadhar Yojana.",
+   "sourceFile": "phase4-maharashtra.json",
+   "status": "check",
+   "openToAll": false,
+   "estPeriod": "Annual; applied online via the Swayam / MahaOnline tribal portal."
+  },
+  {
+   "id": "dnyanjyoti-savitribai-phule-aadhaar-yojana-obc-vjnt-sbc-maha",
+   "name": "Dnyanjyoti Savitribai Phule Aadhaar Yojana (OBC/VJNT/SBC), Maharashtra",
+   "provider": "VJNT, OBC & SBC Welfare Department, Government of Maharashtra",
+   "govLevel": "state",
+   "categories": [
+    "OBC"
+   ],
+   "states": [
+    "Maharashtra"
+   ],
+   "studyLevels": [
+    "UG",
+    "PG",
+    "Diploma"
+   ],
+   "eligibility": "OBC, VJNT and SBC students of Maharashtra pursuing post-matric / higher education who are eligible for but did not get a government hostel seat; subject to scheme income and distance norms. Paid in lieu of hostel for boarding and lodging.",
+   "incomeLimitINR": null,
+   "amount": "Maintenance allowance paid in lieu of a government hostel to eligible OBC/VJNT/SBC students (tiered by place of study), at the rates notified in the OBC/VJNT/SBC Welfare Department Government Resolution dated 12 July 2024.",
+   "gender": "All",
+   "lastDate": null,
+   "applicationWindow": "Annual; applied online via the MahaDBT portal.",
+   "academicYear": "2025-26",
+   "applicationLink": "https://mahadbt.maharashtra.gov.in/",
+   "sourceUrls": [
+    "https://obcbahujankalyan.maharashtra.gov.in/en/schemes/43",
+    "https://gr.maharashtra.gov.in/Site/Upload/Government%20Resolutions/English/202407121559432534.pdf"
+   ],
+   "verified": true,
+   "notes": "Hostel-substitute maintenance scheme for OBC/VJNT/SBC students (GR dated 12 July 2024); the OBC-side counterpart of Swadhar (SC) and Swayam (ST). Confirm the current tier amounts on the department portal.",
+   "sourceFile": "phase4-maharashtra.json",
+   "status": "check",
+   "openToAll": false,
+   "estPeriod": "Annual; applied online via the MahaDBT portal."
+  },
+  {
+   "id": "maharashtra-state-minority-scholarship-for-higher-profession",
+   "name": "Maharashtra State Minority Scholarship for Higher & Professional Education",
+   "provider": "Directorate of Technical Education / Minorities Development Department, Government of Maharashtra",
+   "govLevel": "state",
+   "categories": [
+    "Minority"
+   ],
+   "states": [
+    "Maharashtra"
+   ],
+   "studyLevels": [
+    "Diploma",
+    "UG",
+    "PG"
+   ],
+   "eligibility": "Meritorious students from notified minority communities (Muslim, Buddhist, Christian, Sikh, Parsi, Jain, Jews) domiciled in Maharashtra who passed SSC from Maharashtra and are admitted to professional/technical courses (Diploma/Degree/PG). Total annual family income up to Rs 8,00,000; not availing any other scholarship.",
+   "incomeLimitINR": 800000,
+   "amount": "Up to Rs 50,000 per annum or actual tuition + exam fees (whichever is less) for technical/professional courses.",
+   "gender": "All",
+   "lastDate": null,
+   "applicationWindow": "Annual; from 30 June each year via the MahaDBT portal.",
+   "academicYear": "2025-26",
+   "applicationLink": "https://mahadbt.maharashtra.gov.in/",
+   "sourceUrls": [
+    "https://dte.maharashtra.gov.in/scholarship-for-students-of-minority-communities-pursuing-higher-and-professional-courses/"
+   ],
+   "verified": true,
+   "notes": "Maharashtra STATE minority scholarship for professional/technical courses; distinct from the central pre/post-matric and merit-cum-means minority schemes.",
+   "sourceFile": "phase4-maharashtra.json",
+   "status": "check",
+   "openToAll": false,
+   "estPeriod": "Annual; from 30 June each year via the MahaDBT portal."
+  },
+  {
+   "id": "mahabocw-bandhkam-kamgar-educational-assistance-for-construc",
+   "name": "MAHABOCW (Bandhkam Kamgar) Educational Assistance for Construction Workers' Children, Maharashtra",
+   "provider": "Maharashtra Building & Other Construction Workers Welfare Board (MAHABOCW)",
+   "govLevel": "state",
+   "categories": [
+    "All"
+   ],
+   "states": [
+    "Maharashtra"
+   ],
+   "studyLevels": [
+    "School",
+    "Diploma",
+    "UG",
+    "PG"
+   ],
+   "eligibility": "First two children (and, for some components, the wife) of a construction worker registered with the Maharashtra Building & Other Construction Workers Welfare Board, enrolled in a recognised course from Class 1 up to degree/professional level (medicine, engineering, etc.).",
+   "incomeLimitINR": null,
+   "amount": "Annual educational assistance ranging from about Rs 2,500 (lower classes) up to around Rs 1,00,000 (professional degrees like medicine/engineering), by level of study.",
+   "gender": "All",
+   "lastDate": null,
+   "applicationWindow": "Year-round via the MAHABOCW portal (iwbms.mahabocw.in), subject to the worker's active registration.",
+   "academicYear": "2025-26",
+   "applicationLink": "https://mahabocw.in/",
+   "sourceUrls": [
+    "https://mahabocw.in/en/welfare-schemes/",
+    "https://www.myscheme.gov.in/schemes/eacrws11a12s"
+   ],
+   "verified": true,
+   "notes": "Labour-welfare-board education assistance for registered construction workers' children; occupation-based, open to all categories.",
+   "sourceFile": "phase4-maharashtra.json",
+   "status": "check",
+   "openToAll": true,
+   "estPeriod": "Year-round via the MAHABOCW portal (iwbms.mahabocw.in), subject to the worker's active registration."
   }
  ]
 }
