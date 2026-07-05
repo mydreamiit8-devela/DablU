@@ -55,6 +55,45 @@
   const shell = (title, body) => `<button class="x" id="auth-x" aria-label="Close">×</button><h2>${title}</h2>${body}`;
   function busy(btn, on) { btn.disabled = on; btn.textContent = on ? "Please wait…" : btn.dataset.label; }
 
+  // "Resend code" control with an ESCALATING cooldown — each successive resend
+  // makes the next wait longer (1m → 2m → 3m → 5m, then holds at 5m).
+  // `send()` re-calls the relevant *_request RPC and resolves to { data, error }.
+  const RESEND_COOLDOWNS = [60, 120, 180, 300];
+  function attachResend(hostId, send) {
+    const host = $(hostId);
+    if (!host) return;
+    host.innerHTML = `<button type="button" class="resend-btn" disabled>Resend code</button> <span class="resend-status" aria-live="polite"></span>`;
+    const btn = host.querySelector(".resend-btn"), status = host.querySelector(".resend-status");
+    let attempt = 0, timer = null;
+    const fmt = (s) => s >= 60 ? `${Math.floor(s / 60)}m ${s % 60 ? (s % 60) + "s" : ""}`.trim() : `${s}s`;
+    function cooldown(secs) {
+      let left = secs; btn.disabled = true;
+      status.textContent = `You can resend in ${fmt(left)}`;
+      clearInterval(timer);
+      timer = setInterval(() => {
+        left--;
+        if (left <= 0) { clearInterval(timer); timer = null; btn.disabled = false; status.textContent = "Didn't get the code?"; }
+        else status.textContent = `You can resend in ${fmt(left)}`;
+      }, 1000);
+    }
+    btn.onclick = async () => {
+      const off = offline(); if (off) { status.textContent = off; return; }
+      btn.disabled = true; status.textContent = "Sending a new code…";
+      let res; try { res = await send(); } catch (e) { res = { error: e }; }
+      if (!res || res.error || !res.data || !res.data.ok) {
+        const code = res && res.data && res.data.error;
+        status.textContent = code === "too_many" ? "Too many requests — please wait a bit." : "Couldn't resend. Please try again shortly.";
+        btn.disabled = false; return;
+      }
+      status.textContent = "✓ A new code has been sent." + (res.data.dev_code ? ` (demo: ${res.data.dev_code})` : "");
+      const wait = RESEND_COOLDOWNS[Math.min(attempt, RESEND_COOLDOWNS.length - 1)];
+      attempt++;
+      setTimeout(() => cooldown(wait), 1200);
+    };
+    // first resend is allowed only after the initial (shortest) cooldown
+    cooldown(RESEND_COOLDOWNS[0]);
+  }
+
   function offline() {
     return !sb ? "Sign-in needs an internet connection (couldn't reach the server). Please try again online." : null;
   }
@@ -177,9 +216,11 @@
         <div class="auth-err" id="cv-err"></div>
         <button class="apply auth-submit" type="submit" data-label="Verify & update email">Verify &amp; update email</button>
       </form>
+      <div class="resend-line" id="cv-resend2"></div>
       <div class="auth-links"><a href="#" id="cv-resend">← Use a different email</a></div>`));
     $("auth-x").onclick = close;
     $("cv-resend").onclick = (e) => { e.preventDefault(); showChangeEmail(u, pw); };
+    attachResend("cv-resend2", () => sb.rpc("email_change_request", { p_contact: u.contact, p_password: pw, p_new_email: newEmail }));
     $("cv-form").onsubmit = async (e) => {
       e.preventDefault();
       const off = offline(); if (off) return err("cv-err", off);
@@ -325,14 +366,15 @@
     $("auth-x").onclick = close;
     $("to-login").onclick = (e) => { e.preventDefault(); showLogin(); };
     $("reg-help").onclick = (e) => { e.preventDefault(); showHelp(showRegister); };
-    // UG/PG → records provide everything except PwD; PhD → records provide everything except mother's name;
-    // Other → not in records, so the student fills the full form.
+    // UG/PG → records provide everything (incl. PwD); PhD → records provide everything except mother's name;
+    // Other → not in records, so the student fills the full form (incl. PwD).
     const applyTrack = () => {
       const t = $("rg-track").value;
       const set = (cls, show) => document.querySelectorAll("#reg-form ." + cls).forEach((el) => { el.style.display = show ? "" : "none"; });
       set("tk-other", t === "other");
       set("tk-mother", t === "phd" || t === "other");
-      set("tk-pwd", t === "ug" || t === "pg" || t === "other");
+      // PwD status comes from the university records for UG/PG/PhD — only ask it for "Other"
+      set("tk-pwd", t === "other");
     };
     $("rg-track").addEventListener("change", applyTrack);
     // verify the enrolment number up front (records-driven tracks must be in the university records)
@@ -415,9 +457,11 @@
         <div class="auth-err" id="rv-err"></div>
         <button class="apply auth-submit" type="submit" data-label="Verify &amp; create account">Verify &amp; create account</button>
       </form>
+      <div class="resend-line" id="rv-resend"></div>
       <div class="auth-links"><a href="#" id="rv-back">← Back to the form</a></div>`));
     $("auth-x").onclick = close;
     $("rv-back").onclick = (e) => { e.preventDefault(); showRegister(); };
+    attachResend("rv-resend", () => sb.rpc("register_request", payload));
     $("rv-form").onsubmit = async (e) => {
       e.preventDefault();
       const off = offline(); if (off) return err("rv-err", off);
@@ -473,9 +517,11 @@
         <div class="auth-err" id="vr-err"></div>
         <button class="apply auth-submit" type="submit" data-label="Reset password">Reset password</button>
       </form>
+      <div class="resend-line" id="vr-resend"></div>
       <div class="auth-links"><a href="#" id="vr-back">Back to login</a></div>`));
     $("auth-x").onclick = close;
     $("vr-back").onclick = (e) => { e.preventDefault(); showLogin(); };
+    attachResend("vr-resend", () => sb.rpc("request_reset", { p_contact: id }));
     $("vr-form").onsubmit = async (e) => {
       e.preventDefault();
       const off = offline(); if (off) return err("vr-err", off);

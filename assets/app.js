@@ -365,13 +365,21 @@
     // sticky-header shadow + back-to-top visibility on scroll
     const controls = document.querySelector(".controls");
     const toTop = document.getElementById("to-top");
+    const toBottom = document.getElementById("to-bottom");
     const onScroll = () => {
       const y = window.scrollY;
+      const doc = document.documentElement;
+      const remaining = doc.scrollHeight - (y + window.innerHeight);
       if (controls) controls.classList.toggle("scrolled", y > 140);
       if (toTop) toTop.classList.toggle("show", y > 500);
+      // show "jump to bottom" only when the page is long and we're not already near the bottom
+      if (toBottom) toBottom.classList.toggle("show", doc.scrollHeight > window.innerHeight + 600 && remaining > 500);
     };
     window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
     if (toTop) toTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+    if (toBottom) toBottom.addEventListener("click", () => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "smooth" }));
+    onScroll();
     // modal close
     const back = document.getElementById("modal-back");
     back.addEventListener("click", (e) => { if (e.target === back) closeModal(); });
@@ -462,8 +470,24 @@
       const groups = {};
       res.forEach((s) => { const k = groupKey(s); (groups[k] = groups[k] || []).push(s); });
       Object.keys(groups).sort().forEach((k) => {
-        const h = document.createElement("div"); h.className = "group-title"; h.textContent = `${k} — ${groups[k].length}`;
-        root.appendChild(h); root.appendChild(grid(groups[k]));
+        // collapsible group: header (arrow + label + count) toggles its own body; all start collapsed
+        const head = document.createElement("button");
+        head.type = "button";
+        head.className = "group-title collapsible";
+        head.setAttribute("aria-expanded", "false");
+        head.innerHTML = `<span class="grp-arrow" aria-hidden="true">▸</span><span class="grp-label">${escapeHtml(k)}</span><span class="grp-count">${groups[k].length}</span>`;
+        const body = document.createElement("div");
+        body.className = "group-body";
+        body.hidden = true;
+        body.appendChild(grid(groups[k]));
+        head.addEventListener("click", () => {
+          const opening = body.hidden;
+          body.hidden = !opening;
+          head.classList.toggle("open", opening);
+          head.setAttribute("aria-expanded", opening ? "true" : "false");
+        });
+        root.appendChild(head);
+        root.appendChild(body);
       });
     }
   }
