@@ -1,5 +1,5 @@
 /* ✦✦✦✦✦✦✦✦✦✦✦✦✦✦✦✦✦✦✦✦✦✦✦✦✦✦✦✦✦✦✦✦✦✦✦✦
-   CURAJ Scholarship Guidance Portal
+   VC-UDAAN — Vice-Chancellor Unified Digital Access for Academic Nurturing
    Designed & built by VELA · 2026
    "So that no deserving student misses a scholarship."
    psst — you found the easter egg. 👋
@@ -634,4 +634,4 @@
 
   function escapeHtml(t) { return String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
 })();
-console.log("%c🎓 CURAJ Scholarship Guidance Portal — built by Vela","color:#6d5efc;font-weight:700;font-size:13px");
+console.log("%c🎓 VC-UDAAN — built by Vela","color:#6d5efc;font-weight:700;font-size:13px");
