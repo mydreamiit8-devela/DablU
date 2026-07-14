@@ -419,7 +419,7 @@
       if (income === "" || isNaN(income) || Number(income) < 0) return err("rg-err", "Please enter a valid yearly family income.");
       if (!sem) return err("rg-err", "Please enter your current semester.");
       if (addr.length < 5) return err("rg-err", "Please enter your home address.");
-      if ((track === "ug" || track === "pg" || other) && !pwd) return err("rg-err", "Please answer the disability (PwD) question.");
+      if (other && !pwd) return err("rg-err", "Please answer the disability (PwD) question.");   // PwD only asked for "Other"; UG/PG/PhD come from records
       { const md = mobile.replace(/\D/g, ""); if (md.length < 10 || md.length > 13) return err("rg-err", "Please enter a valid mobile number."); }
       if (pw.length < 6) return err("rg-err", "Password must be at least 6 characters.");
       if (pw !== pw2) return err("rg-err", "Passwords do not match.");
