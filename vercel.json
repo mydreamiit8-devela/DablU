@@ -1,0 +1,10 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/(.+)",
+      "destination": "https://vc-udaan.curaj.ac.in/$1",
+      "permanent": false
+    }
+  ]
+}
